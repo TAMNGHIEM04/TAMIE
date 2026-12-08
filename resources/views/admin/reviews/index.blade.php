@@ -1,0 +1,51 @@
+@extends('layouts.store')
+
+@section('title', 'Quản lý đánh giá | TAMIE')
+
+@section('content')
+    <a href="{{ route('admin.products.index') }}">Quay lại quản trị sản phẩm</a>
+    <h1 class="admin-orders-title mt-3">Quản lý đánh giá</h1>
+
+    @if (session('success'))
+        <p class="alert alert-success" role="status">{{ session('success') }}</p>
+    @endif
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col">Sản phẩm</th>
+                    <th scope="col">Khách hàng</th>
+                    <th scope="col">Nhận xét</th>
+                    <th scope="col">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse ($reviews as $review)
+                    <tr>
+                        <td>
+                            <a href="{{ route('products.show', ['product' => $review->product_id]) }}">
+                                {{ $review->product_name }}
+                            </a>
+                        </td>
+                        <td>{{ $review->customer_name }}</td>
+                        <td>{{ $review->comment }}</td>
+                        <td>
+                            <form method="POST"
+                                  action="{{ route('admin.reviews.destroy', ['review' => $review->id]) }}"
+                                  onsubmit="return confirm('Xóa đánh giá này cùng ảnh và video?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-outline-danger btn-sm">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                @empty
+                    <tr><td colspan="4">Chưa có đánh giá.</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+
+    {{ $reviews->links('pagination::bootstrap-5') }}
+@endsection

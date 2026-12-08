@@ -1,0 +1,415 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Product;
+use App\Models\ProductVariant;
+use Illuminate\Database\Query\Builder;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+
+class CartController extends Controller
+{
+    public function index(Request $request)
+    {
+        return view('cart.index', $this->cartSummary($request));
+    }
+
+    public function checkout(Request $request)
+    {
+        $reservationId = $this->activeReservation($request->user()->id)->value('id');
+
+        if ($reservationId !== null) {
+            return redirect()->route('checkout.transfer.show', $reservationId);
+        }
+
+        $summary = $this->cartSummary($request);
+
+        if ($summary['items']->isEmpty()) {
+            return redirect()->route('cart.index')
+                ->with('checkout_error', 'Hãy thêm sản phẩm vào giỏ trước khi đặt hàng.');
+        }
+
+        return view('checkout.index', $summary);
+    }
+
+    public function placeOrder(Request $request)
+    {
+        $data = $request->validate([
+            'recipient_name' => ['required', 'string', 'max:255'],
+            'recipient_phone' => ['required', 'string', 'max:25'],
+            'shipping_address' => ['required', 'string', 'max:1000'],
+            'payment_method' => ['required', 'in:cod,bank_transfer'],
+        ]);
+
+        $usesTransfer = $data['payment_method'] === 'bank_transfer';
+
+        if ($usesTransfer && ! is_file(public_path('images/qr.jpg'))) {
+            throw ValidationException::withMessages([
+                'payment_method' => 'Chuyển khoản QR hiện chưa khả dụng.',
+            ]);
+        }
+
+        $userId = $request->user()->id;
+
+        return DB::transaction(function () use ($data, $userId, $usesTransfer) {
+            $this->lockCustomer($userId);
+            $reservationId = $this->activeReservation($userId)->lockForUpdate()->value('id');
+
+            if ($reservationId !== null) {
+                return redirect()->route('checkout.transfer.show', $reservationId);
+            }
+
+            $items = DB::table('cart_items')
+                ->where('user_id', $userId)
+                ->orderBy('product_variant_id')
+                ->lockForUpdate()
+                ->get();
+
+            if ($items->isEmpty()) {
+                throw ValidationException::withMessages(['cart' => 'Giỏ hàng đang trống.']);
+            }
+
+            $orderItems = [];
+            $total = 0;
+
+            foreach ($items as $item) {
+                $variant = DB::table('product_variants')
+                    ->where('id', $item->product_variant_id)
+                    ->lockForUpdate()
+                    ->first();
+
+                if ($variant === null || $item->quantity > $variant->stock - ProductVariant::reservedQuantity($variant->id)) {
+                    throw ValidationException::withMessages([
+                        'cart' => 'Một sản phẩm đã hết hoặc không đủ hàng. Hãy kiểm tra lại giỏ.',
+                    ]);
+                }
+
+                $product = DB::table('products')->where('id', $variant->product_id)->first();
+                $total += $product->price * $item->quantity;
+
+                $orderItems[] = [
+                    'cart_item_id' => $item->id,
+                    'product_variant_id' => $variant->id,
+                    'product_name' => $product->name,
+                    'size' => $variant->size,
+                    'color' => $variant->color,
+                    'unit_price' => $product->price,
+                    'quantity' => $item->quantity,
+                ];
+            }
+
+            $shipping = [
+                'user_id' => $userId,
+                'recipient_name' => $data['recipient_name'],
+                'recipient_phone' => $data['recipient_phone'],
+                'shipping_address' => $data['shipping_address'],
+                'total_amount' => $total,
+            ];
+
+            if (! $usesTransfer) {
+                return $this->orderPlaced($this->saveOrder($shipping, $orderItems, 'cod'));
+            }
+
+            $expiresAt = now()->addMinutes(15);
+            $reservationId = DB::table('checkout_reservations')->insertGetId([
+                ...$shipping,
+                'expires_at' => $expiresAt,
+            ]);
+            DB::table('checkout_reservation_items')->insert(array_map(
+                fn ($item) => $item + ['checkout_reservation_id' => $reservationId, 'expires_at' => $expiresAt],
+                $orderItems
+            ));
+
+            return redirect()->route('checkout.transfer.show', $reservationId);
+        }, 5);
+    }
+
+    public function showTransfer(Request $request, int $reservation)
+    {
+        $hold = $this->reservation($request->user()->id, $reservation)->first();
+        abort_if($hold === null, 404);
+
+        if ($hold->order_id !== null) {
+            return redirect()->route('orders.show', $hold->order_id);
+        }
+
+        return response()->view('checkout.transfer', [
+            'hold' => $hold,
+            'expiresAt' => Carbon::parse($hold->expires_at),
+        ])->header('Cache-Control', 'no-store');
+    }
+
+    public function confirmTransfer(Request $request, int $reservation)
+    {
+        $userId = $request->user()->id;
+
+        return DB::transaction(function () use ($userId, $reservation) {
+            $this->lockCustomer($userId);
+            $hold = $this->reservation($userId, $reservation)->lockForUpdate()->first();
+            abort_if($hold === null, 404);
+
+            if ($hold->order_id !== null) {
+                return redirect()->route('orders.show', $hold->order_id);
+            }
+
+            $itemsQuery = DB::table('checkout_reservation_items')
+                ->where('checkout_reservation_id', $reservation);
+            $items = (clone $itemsQuery)->orderBy('product_variant_id')->get()->map(fn ($item) => [
+                'cart_item_id' => $item->cart_item_id,
+                'product_variant_id' => $item->product_variant_id,
+                'product_name' => $item->product_name,
+                'size' => $item->size,
+                'color' => $item->color,
+                'unit_price' => $item->unit_price,
+                'quantity' => $item->quantity,
+            ])->all();
+
+            $variants = DB::table('product_variants')
+                ->whereIn('id', array_column($items, 'product_variant_id'))
+                ->orderBy('id')
+                ->lockForUpdate()
+                ->get();
+
+            if ($hold->expires_at <= now()->toDateTimeString()
+                || $items === [] || $variants->count() !== count($items)) {
+                return redirect()->route('checkout.transfer.show', $reservation);
+            }
+
+            $orderId = $this->saveOrder([
+                'user_id' => $userId,
+                'recipient_name' => $hold->recipient_name,
+                'recipient_phone' => $hold->recipient_phone,
+                'shipping_address' => $hold->shipping_address,
+                'total_amount' => $hold->total_amount,
+            ], $items, 'bank_transfer');
+
+            $itemsQuery->delete();
+            $this->reservation($userId, $reservation)->update(['order_id' => $orderId]);
+
+            return $this->orderPlaced($orderId);
+        }, 5);
+    }
+
+    public function cancelTransfer(Request $request, int $reservation)
+    {
+        $userId = $request->user()->id;
+
+        return DB::transaction(function () use ($userId, $reservation) {
+            $this->lockCustomer($userId);
+            $hold = $this->reservation($userId, $reservation)->lockForUpdate()->first();
+            abort_if($hold === null, 404);
+
+            if ($hold->order_id !== null) {
+                return redirect()->route('orders.show', $hold->order_id);
+            }
+
+            $this->reservation($userId, $reservation)->update(['expires_at' => now()]);
+            DB::table('checkout_reservation_items')->where('checkout_reservation_id', $reservation)->delete();
+
+            return redirect()->route('checkout.index');
+        }, 5);
+    }
+
+    private function saveOrder(array $shipping, array $items, string $paymentMethod): int
+    {
+        $orderId = DB::table('orders')->insertGetId([
+            ...$shipping,
+            'payment_method' => $paymentMethod,
+            'transfer_reported_at' => $paymentMethod === 'bank_transfer' ? now() : null,
+            'status' => 'pending',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        foreach ($items as $item) {
+            unset($item['cart_item_id']);
+            DB::table('order_items')->insert(['order_id' => $orderId, ...$item]);
+            DB::table('product_variants')->where('id', $item['product_variant_id'])
+                ->decrement('stock', $item['quantity'], ['updated_at' => now()]);
+        }
+
+        DB::table('cart_items')->where('user_id', $shipping['user_id'])
+            ->whereIn('id', array_column($items, 'cart_item_id'))
+            ->delete();
+
+        return $orderId;
+    }
+
+    private function orderPlaced(int $orderId)
+    {
+        return redirect()->route('orders.show', ['order' => $orderId])
+            ->with('success', "Đã đặt đơn #{$orderId}. Trạng thái: Chờ xác nhận.");
+    }
+
+    private function activeReservation(int $userId): Builder
+    {
+        return DB::table('checkout_reservations')
+            ->where('user_id', $userId)
+            ->whereNull('order_id')
+            ->where('expires_at', '>', now());
+    }
+
+    private function reservation(int $userId, int $reservation): Builder
+    {
+        return DB::table('checkout_reservations')->where('user_id', $userId)->where('id', $reservation);
+    }
+
+    private function lockCustomer(int $userId): void
+    {
+        DB::table('users')->where('id', $userId)->lockForUpdate()->first();
+    }
+
+    private function lockEditableCart(int $userId): void
+    {
+        $this->lockCustomer($userId);
+
+        if ($this->activeReservation($userId)->lockForUpdate()->first() !== null) {
+            throw ValidationException::withMessages([
+                'cart' => 'Bạn đang giữ hàng để chuyển khoản. Hãy mở trang đặt hàng để tiếp tục hoặc hủy giữ hàng trước khi sửa giỏ.',
+            ]);
+        }
+    }
+
+    private function cartSummary(Request $request): array
+    {
+        $items = DB::table('cart_items')
+            ->join('product_variants', 'product_variants.id', '=', 'cart_items.product_variant_id')
+            ->join('products', 'products.id', '=', 'product_variants.product_id')
+            ->where('cart_items.user_id', $request->user()->id)
+            ->select(
+                'cart_items.id',
+                'products.name',
+                'products.price',
+                'product_variants.size',
+                'product_variants.color',
+                'cart_items.quantity'
+            )
+            ->orderBy('cart_items.id')
+            ->get();
+
+        return [
+            'items' => $items,
+            'total' => $items->sum(fn ($item) => $item->price * $item->quantity),
+        ];
+    }
+
+    public function store(Request $request, Product $product)
+    {
+        $data = $request->validate([
+            'variant_id' => ['required', 'integer'],
+            'quantity' => ['required', 'integer', 'min:1'],
+        ]);
+
+        $userId = $request->user()->id;
+
+        DB::transaction(function () use ($product, $data, $userId) {
+            $this->lockEditableCart($userId);
+
+            $variant = $product->variants()
+                ->whereKey($data['variant_id'])
+                ->lockForUpdate()
+                ->first();
+
+            if (! $variant) {
+                throw ValidationException::withMessages([
+                    'variant_id' => 'Size và màu đã chọn không thuộc sản phẩm này.',
+                ]);
+            }
+
+            $cartItem = DB::table('cart_items')
+                ->where('user_id', $userId)
+                ->where('product_variant_id', $variant->id)
+                ->lockForUpdate()
+                ->first();
+
+            $quantity = ($cartItem->quantity ?? 0) + $data['quantity'];
+
+            if ($quantity > $variant->stock - ProductVariant::reservedQuantity($variant->id)) {
+                throw ValidationException::withMessages([
+                    'quantity' => 'Tổng số lượng trong giỏ vượt quá tồn kho hiện tại.',
+                ]);
+            }
+
+            if ($cartItem) {
+                DB::table('cart_items')->where('id', $cartItem->id)->update([
+                    'quantity' => $quantity,
+                    'updated_at' => now(),
+                ]);
+            } else {
+                DB::table('cart_items')->insert([
+                    'user_id' => $userId,
+                    'product_variant_id' => $variant->id,
+                    'quantity' => $quantity,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+        }, 5);
+
+        return redirect()->route('cart.index')
+            ->with('success', 'Đã thêm sản phẩm vào giỏ.');
+    }
+    public function update(Request $request, int $item)
+    {
+        $data = $request->validate([
+            'quantity' => ['required', 'integer', 'min:1'],
+        ]);
+
+        $userId = $request->user()->id;
+
+        DB::transaction(function () use ($userId, $item, $data) {
+            $this->lockEditableCart($userId);
+            $cartItem = DB::table('cart_items')
+                ->where('id', $item)
+                ->where('user_id', $userId)
+                ->first();
+
+            abort_if($cartItem === null, 404);
+            $variant = DB::table('product_variants')
+                ->where('id', $cartItem->product_variant_id)
+                ->lockForUpdate()
+                ->first();
+
+            abort_if($variant === null, 404);
+
+            if ($data['quantity'] > $variant->stock - ProductVariant::reservedQuantity($variant->id)) {
+                throw ValidationException::withMessages([
+                    'quantity' => 'Số lượng vượt quá tồn kho hiện tại.',
+                ]);
+            }
+
+            DB::table('cart_items')
+                ->where('id', $cartItem->id)
+                ->where('user_id', $cartItem->user_id)
+                ->update([
+                    'quantity' => $data['quantity'],
+                    'updated_at' => now(),
+                ]);
+        }, 5);
+
+        return redirect()->route('cart.index')
+            ->with('success', 'Đã cập nhật số lượng.');
+    }
+
+    public function destroy(Request $request, int $item)
+    {
+        $userId = $request->user()->id;
+
+        $deleted = DB::transaction(function () use ($userId, $item) {
+            $this->lockEditableCart($userId);
+
+            return DB::table('cart_items')
+                ->where('id', $item)
+                ->where('user_id', $userId)
+                ->delete();
+        }, 5);
+
+        abort_if($deleted === 0, 404);
+
+        return redirect()->route('cart.index')
+            ->with('success', 'Đã xóa sản phẩm khỏi giỏ.');
+    }
+}
