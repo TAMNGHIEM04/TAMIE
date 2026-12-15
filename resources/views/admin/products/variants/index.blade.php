@@ -7,8 +7,12 @@
         Quay lại quản trị sản phẩm
     </a>
 
-    <h1 class="admin-orders-title">Biến thể và tồn kho</h1>
-    <p class="mb-4">Sản phẩm: <strong>{{ $product->name }}</strong></p>
+    <h1 id="admin-variants-title" class="admin-orders-title">Biến thể và tồn kho</h1>
+    <p>Sản phẩm <strong>{{ $product->name }}</strong></p>
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a href="{{ route('admin.products.stock-receipts.create', $product) }}" class="btn btn-outline-dark">Nhập hàng</a>
+        <a href="{{ route('admin.stock-receipts.index') }}" class="btn btn-outline-dark">Lịch sử nhập hàng</a>
+    </div>
 
     @if (session('success'))
         <p class="alert alert-success" role="status">{{ session('success') }}</p>
@@ -27,6 +31,7 @@
     <section class="card mb-4">
         <div class="card-body">
             <h2 class="h5 mb-3">Thêm biến thể</h2>
+            <p class="text-body-secondary">Biến thể mới có tồn kho bằng 0. Dùng chức năng Nhập hàng để bổ sung tồn kho.</p>
 
             <form action="{{ route('admin.products.variants.store', ['product' => $product->id]) }}"
                   method="POST" class="row g-3 align-items-end">
@@ -47,13 +52,6 @@
                            maxlength="50" placeholder="Ví dụ Trắng" required>
                 </div>
 
-                <div class="col-12 col-md-3">
-                    <label for="new-stock" class="form-label">Tồn kho</label>
-                    <input id="new-stock" name="stock" type="number" class="form-control"
-                           value="{{ old('form_id') === 'create' ? old('stock') : 0 }}"
-                           min="0" step="1" required>
-                </div>
-
                 <div class="col-12 col-md-auto">
                     <button type="submit" class="btn btn-tamie">Thêm biến thể</button>
                 </div>
@@ -63,7 +61,7 @@
 
     <h2 class="h5 mb-3">Biến thể hiện có</h2>
 
-    <div class="table-responsive">
+    <div class="table-responsive" tabindex="0" role="region" aria-labelledby="admin-variants-title">
         <table class="table align-middle">
             <thead class="table-light">
                 <tr>
@@ -78,7 +76,8 @@
                 @forelse ($variants as $variant)
                     @php
                         $formId = 'variant-' . $variant->id;
-                        $retrying = old('form_id') === $formId;
+                        $lockReason = $editLocks[$variant->id] ?? null;
+                        $retrying = $lockReason === null && old('form_id') === $formId;
                     @endphp
 
                     <tr>
@@ -89,7 +88,7 @@
                             <input id="{{ $formId }}-size" form="{{ $formId }}"
                                    name="size" class="form-control"
                                    value="{{ $retrying ? old('size') : $variant->size }}"
-                                   maxlength="20" required>
+                                   maxlength="20" required @disabled($lockReason !== null)>
                         </td>
 
                         <td>
@@ -99,19 +98,10 @@
                             <input id="{{ $formId }}-color" form="{{ $formId }}"
                                    name="color" class="form-control"
                                    value="{{ $retrying ? old('color') : $variant->color }}"
-                                   maxlength="50" required>
+                                   maxlength="50" required @disabled($lockReason !== null)>
                         </td>
 
-                        <td>
-                            <label class="visually-hidden" for="{{ $formId }}-stock">
-                                Tồn kho của biến thể {{ $variant->id }}
-                            </label>
-                            <input id="{{ $formId }}-stock" form="{{ $formId }}"
-                                   name="stock" type="number" class="form-control"
-                                   value="{{ $retrying ? old('stock') : $variant->stock }}"
-                                   min="0" step="1" required>
-                        </td>
-
+                        <td>{{ number_format($variant->stock, 0, ',', '.') }}</td>
                         <td>
                             <div class="d-flex flex-wrap gap-2">
                                 <form id="{{ $formId }}" method="POST"
@@ -124,7 +114,7 @@
 
                                     <input type="hidden" name="form_id" value="{{ $formId }}">
 
-                                    <button type="submit" class="btn btn-outline-dark btn-sm">
+                                    <button type="submit" class="btn btn-outline-dark btn-sm" @disabled($lockReason !== null)>
                                         Lưu
                                     </button>
                                 </form>
@@ -138,11 +128,14 @@
                                     @csrf
                                     @method('DELETE')
 
-                                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm" @disabled($lockReason !== null)>
                                         Xóa
                                     </button>
                                 </form>
                             </div>
+                            @if ($lockReason !== null)
+                                <small class="d-block mt-1 text-body-secondary">{{ $lockReason }}</small>
+                            @endif
                         </td>
                     </tr>
                 @empty

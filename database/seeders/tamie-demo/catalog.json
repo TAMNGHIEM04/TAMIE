@@ -1,0 +1,2265 @@
+[
+  {
+    "name": "Áo thun",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "products": [
+      {
+        "name": "Áo thun cổ tròn xanh thép",
+        "price": 189000,
+        "colors": [
+          "Xanh thép",
+          "Xanh cobalt"
+        ],
+        "description": "Áo thun cổ tròn với phần tay ngắn và thân suông, gấu thẳng ở ngang hông. Xanh thép có sắc xám dịu khi đi cùng quần sáng màu, còn xanh cobalt nổi bật hơn khi mặc dưới sơ mi trắng mở cúc.\n\nĐể mặc hằng ngày, thử kết hợp áo với quần kaki màu cát và giày vải. Nếu muốn nhấn nhẹ ở eo, chỉ cần sơ vin phần gấu trước. Lộn trái áo và giặt cùng đồ có màu tương tự.",
+        "review_notes": [
+          "Phần cổ nằm phẳng và thân áo rơi tự nhiên.",
+          "Áo trơn nên bề mặt dễ thấy xơ vải nếu giặt chung với khăn."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-tee-01-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/blue-t-shirt",
+            "download": "https://burst.shopifycdn.com/photos/blue-t-shirt.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-tee-01-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/cobalt-blue-t-shirt",
+            "download": "https://burst.shopifycdn.com/photos/cobalt-blue-t-shirt.jpg?width=1100",
+            "view": "?nh b? sung"
+          },
+          {
+            "file": "tamie-demo-tee-01-3.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/blue-t-shirt",
+            "download": "https://burst.shopifycdn.com/photos/blue-t-shirt.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Áo thun đỏ tươi dáng suông",
+        "price": 179000,
+        "colors": [
+          "Đỏ tươi"
+        ],
+        "description": "Sắc đỏ tươi trải đều từ cổ bo đến gấu áo. Tay ngắn tới khoảng giữa bắp tay, thân áo suông và bề mặt trơn tạo thành một mảng màu rõ nét khi nhìn từ phía trước.\n\nThử sơ vin áo vào jeans xanh ống đứng rồi thêm thắt lưng đen bản nhỏ. Khi khoác ngoài bằng denim hoặc kaki, bạn có thể để mở cúc để lộ một dải đỏ ở giữa. Nên giặt riêng áo trong lần đầu.",
+        "review_notes": [
+          "Màu lên rõ và phần tay có độ rộng vừa phải.",
+          "Màu khá nổi khi mặc dưới nắng."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-tee-02-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/red-t-shirt",
+            "download": "https://burst.shopifycdn.com/photos/red-t-shirt.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-tee-02-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/red-t-shirt",
+            "download": "https://burst.shopifycdn.com/photos/red-t-shirt.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Áo thun xanh rêu cổ bo",
+        "price": 189000,
+        "colors": [
+          "Xanh rêu",
+          "Xanh lá nhạt"
+        ],
+        "description": "Đường bo tròn ôm nhẹ quanh cổ và gấu cắt ngang tạo dáng gọn cho chiếc áo thun tay ngắn. Hai sắc xanh rêu và xanh lá nhạt đem lại hai cách phối khác nhau từ cùng một kiểu áo.\n\nBản xanh rêu hợp với quần nâu và giày màu da bò. Bản xanh nhạt đi cùng quần kem và túi vải sẽ tạo cảm giác dịu hơn cho một buổi dạo phố. Phơi áo ở nơi thoáng, tránh nắng gắt để giữ màu.",
+        "review_notes": [
+          "Phối cùng kaki be nhìn gọn và có điểm nhấn.",
+          "Nên chọn lên một cỡ nếu thích kiểu rất rộng."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-tee-03-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/green-t-shirt",
+            "download": "https://burst.shopifycdn.com/photos/green-t-shirt.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-tee-03-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/light-green-t-shirt",
+            "download": "https://burst.shopifycdn.com/photos/light-green-t-shirt.jpg?width=1100",
+            "view": "?nh b? sung"
+          },
+          {
+            "file": "tamie-demo-tee-03-3.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/green-t-shirt",
+            "download": "https://burst.shopifycdn.com/photos/green-t-shirt.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Áo thun tím mận tay ngắn",
+        "price": 195000,
+        "colors": [
+          "Tím mận",
+          "Tím sáng"
+        ],
+        "description": "Áo có cổ tròn nhỏ, tay cắt thẳng và phần gấu ngang dễ để ngoài quần. Màu tím mận tạo chiều sâu khi đi cùng xám nhạt, trong khi bản tím sáng hợp với những gam màu trong trẻo như trắng hoặc kem.\n\nKhi phối với chân váy denim, bạn có thể gập nhẹ gấu áo vào trong để lộ đường cạp. Một chiếc túi đeo vai nhỏ và giày đế thấp là đủ cho buổi đi chơi cuối tuần.",
+        "review_notes": [
+          "Màu tím có chiều sâu khi phối với quần sáng.",
+          "Ảnh dưới đèn vàng cho cảm giác trầm hơn một chút."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-tee-04-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/purple-t-shirt",
+            "download": "https://burst.shopifycdn.com/photos/purple-t-shirt.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-tee-04-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/bright-purple-t-shirt",
+            "download": "https://burst.shopifycdn.com/photos/bright-purple-t-shirt.jpg?width=1100",
+            "view": "?nh b? sung"
+          },
+          {
+            "file": "tamie-demo-tee-04-3.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/purple-t-shirt",
+            "download": "https://burst.shopifycdn.com/photos/purple-t-shirt.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Áo thun xám lục cổ tròn",
+        "price": 185000,
+        "colors": [
+          "Xám lục"
+        ],
+        "description": "Sắc xám pha xanh lục đem lại nét khác biệt vừa phải cho một chiếc áo thun trơn. Đường vai liền, cổ tròn và gấu thẳng giúp áo dễ mặc riêng hoặc làm lớp trong dưới sơ mi và áo khoác.\n\nPhối với jeans đen để sắc lục hiện rõ hơn, hoặc chọn quần xanh navy và sneaker xám cho bộ đồ cùng tông lạnh. Khi giặt, dùng nước mát và để áo cùng nhóm đồ màu trung tính.",
+        "review_notes": [
+          "Mặc với jeans đen nhìn hài hòa.",
+          "Màu có ánh lục nhẹ hơn mình hình dung."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-tee-05-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/grey-t-shirt",
+            "download": "https://burst.shopifycdn.com/photos/grey-t-shirt.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-tee-05-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/grey-t-shirt",
+            "download": "https://burst.shopifycdn.com/photos/grey-t-shirt.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Áo thun xanh ngọc dáng rộng",
+        "price": 199000,
+        "colors": [
+          "Xanh ngọc"
+        ],
+        "description": "Thân áo xanh ngọc được nới nhẹ từ dưới nách đến gấu, để vải buông tự nhiên khi mặc ngoài quần. Đường vai vừa vặn và cổ tròn giữ phần trên gọn ngay cả khi bạn chọn cách phối rộng rãi.\n\nVới quần short sáng màu, hãy thả gấu và chọn sandal quai mảnh. Nếu phối với quần dài ống rộng, có thể sơ vin lệch một bên để tạo nếp mềm ở eo. Giũ thẳng thân áo trước khi phơi.",
+        "review_notes": [
+          "Phần thân thoải mái khi mặc ngoài quần.",
+          "Màu lên đậm trong phòng ít ánh sáng."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-tee-06-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/teal-t-shirt",
+            "download": "https://burst.shopifycdn.com/photos/teal-t-shirt.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-tee-06-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/teal-t-shirt",
+            "download": "https://burst.shopifycdn.com/photos/teal-t-shirt.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Áo thun sọc ngang đen trắng",
+        "price": 235000,
+        "colors": [
+          "Đen trắng"
+        ],
+        "description": "Các sọc đen trắng nhỏ chạy ngang qua cả thân và tay áo. Phần cổ tròn ôm nhẹ được viền gọn, tạo nét liền mạch với họa tiết dày và đều trên nền áo.\n\nQuần jean cạp cao giúp giữ phần sọc ở thân áo ngay ngắn khi sơ vin. Nếu muốn thêm màu, thử một chiếc túi đỏ hoặc áo khoác xanh denim. Khi phối nhiều lớp, áo khoác trơn sẽ làm đường sọc ở giữa nổi bật hơn.",
+        "review_notes": [
+          "Sọc nhìn cân đối và phần cổ không bị cấn.",
+          "Mình thích phối với quần trơn để tổng thể gọn hơn."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-tee-07-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/striped-t-shirt",
+            "download": "https://burst.shopifycdn.com/photos/striped-t-shirt.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-tee-07-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/striped-fashion-shirt",
+            "download": "https://burst.shopifycdn.com/photos/striped-fashion-shirt.jpg?width=1100",
+            "view": "?nh b? sung"
+          },
+          {
+            "file": "tamie-demo-tee-07-3.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/classic-striped-tee",
+            "download": "https://burst.shopifycdn.com/photos/classic-striped-tee.jpg?width=1100",
+            "view": "?nh b? sung"
+          }
+        ]
+      },
+      {
+        "name": "Áo thun đen dáng ôm nhẹ",
+        "price": 215000,
+        "colors": [
+          "Đen"
+        ],
+        "description": "Áo thun đen có tay ngắn, cổ tròn và đường thân ôm nhẹ tới hông. Bề mặt trơn cùng phần tay gọn giúp áo nằm sát bên trong blazer hoặc áo khoác denim mà ít tạo nếp phồng ở vai.\n\nKhi mặc riêng, thử phối với jeans xanh nhạt và thắt lưng khóa bạc. Bạn cũng có thể sơ vin cùng quần tây ống rộng để làm rõ đường eo. Nên lộn trái áo trước khi giặt.",
+        "review_notes": [
+          "Dáng ôm vừa và dễ dùng làm áo lót trong blazer.",
+          "Ai thích mặc rộng nên cân nhắc tăng một cỡ."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-tee-08-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/a-person-in-a-plain-black-t-shirt-on-white-background",
+            "download": "https://burst.shopifycdn.com/photos/a-person-in-a-plain-black-t-shirt-on-white-background.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-tee-08-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/a-person-in-a-plain-black-t-shirt-on-white-background",
+            "download": "https://burst.shopifycdn.com/photos/a-person-in-a-plain-black-t-shirt-on-white-background.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Áo thun đỏ phối viền tay tương phản",
+        "price": 249000,
+        "colors": [
+          "Đỏ viền navy và vàng"
+        ],
+        "description": "Nền đỏ tươi được viền trắng ở cổ, mỗi tay áo mang một màu viền riêng, xanh navy ở một bên và vàng ở bên còn lại. Nhãn vải nhỏ gần gấu tạo thêm một chi tiết đáng chú ý khi bạn mặc áo thả ngoài quần.\n\nJeans xanh đậm sẽ nhắc lại sắc navy trên viền tay. Với chân váy trơn, bạn có thể chọn giày trắng cùng màu cổ áo và để phần tay lộ trọn vẹn để thấy cách phối màu bất đối xứng.",
+        "review_notes": [
+          "Phần viền tay tạo điểm nhấn đúng như ảnh chi tiết.",
+          "Nhãn ở gấu thấy khá rõ khi mặc ngoài quần."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-tee-09-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/simple-red-t-shirt",
+            "download": "https://burst.shopifycdn.com/photos/simple-red-t-shirt.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-tee-09-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/red-and-navy-tee-sleeve",
+            "download": "https://burst.shopifycdn.com/photos/red-and-navy-tee-sleeve.jpg?width=1100",
+            "view": "?nh b? sung"
+          },
+          {
+            "file": "tamie-demo-tee-09-3.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/red-t-shirt-detail",
+            "download": "https://burst.shopifycdn.com/photos/red-t-shirt-detail.jpg?width=1100",
+            "view": "?nh b? sung"
+          }
+        ]
+      },
+      {
+        "name": "Áo thun trắng túi ngực viền màu",
+        "price": 255000,
+        "colors": [
+          "Trắng viền xanh",
+          " đỏ và vàng"
+        ],
+        "description": "Túi ngực nhỏ cùng màu với thân áo trắng, còn cổ tròn được viền xanh đậm. Nhìn gần sẽ thấy hai màu đỏ và vàng chia đều ở hai bên tay, gợi phong cách áo thun thể thao cổ điển.\n\nMột chiếc quần denim xanh và giày vải là cách phối đơn giản để giữ điểm nhấn ở tay áo. Khi mặc cùng quần kaki sáng, thử thêm mũ xanh navy đồng điệu với đường viền cổ.",
+        "review_notes": [
+          "Chi tiết viền hai tay khác màu làm áo có điểm riêng.",
+          "Mình giặt tách đồ đậm để giữ thân áo trắng."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-tee-10-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/ladies-white-t-shirt",
+            "download": "https://burst.shopifycdn.com/photos/ladies-white-t-shirt.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-tee-10-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/white-t-shirt-with-blue-and-gold",
+            "download": "https://burst.shopifycdn.com/photos/white-t-shirt-with-blue-and-gold.jpg?width=1100",
+            "view": "?nh b? sung"
+          },
+          {
+            "file": "tamie-demo-tee-10-3.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/white-t-shirt-with-colored-edges",
+            "download": "https://burst.shopifycdn.com/photos/white-t-shirt-with-colored-edges.jpg?width=1100",
+            "view": "?nh b? sung"
+          },
+          {
+            "file": "tamie-demo-tee-10-4.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/simple-t-shirt-back",
+            "download": "https://burst.shopifycdn.com/photos/simple-t-shirt-back.jpg?width=1100",
+            "view": "?nh b? sung"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Sơ mi và blouse",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "products": [
+      {
+        "name": "Sơ mi nam xanh ô liu cổ mở",
+        "price": 339000,
+        "colors": [
+          "Xanh ô liu"
+        ],
+        "description": "Sơ mi xanh ô liu có tay ngắn và cổ mở tạo khoảng thoáng trước ngực. Thân áo rộng vừa phải, hàng cúc giữa giúp bạn dễ chuyển từ kiểu mặc kín sang khoác ngoài áo thun.\n\nKhi đi chơi, thử mặc cùng kaki màu cát, mở cúc đầu và xắn nhẹ mép tay. Nếu chọn jeans đậm, bạn có thể mở toàn bộ hàng cúc và thêm một lớp áo trắng bên trong để làm sáng phần cổ.",
+        "review_notes": [
+          "Cổ mở thoáng và tay áo không bó.",
+          "Thân rộng hơn sơ mi công sở mình thường mặc."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-shirt-01-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/mens-fashion-loose-cotton-shirt",
+            "download": "https://burst.shopifycdn.com/photos/mens-fashion-loose-cotton-shirt.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-shirt-01-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/mens-fashion-loose-cotton-shirt-and-rolled-up-jeans",
+            "download": "https://burst.shopifycdn.com/photos/mens-fashion-loose-cotton-shirt-and-rolled-up-jeans.jpg?width=1100",
+            "view": "?nh b? sung"
+          }
+        ]
+      },
+      {
+        "name": "Blouse sọc đỏ xanh thắt eo",
+        "price": 429000,
+        "colors": [
+          "Đỏ sọc xanh đậm"
+        ],
+        "description": "Những đường sọc đỏ và xanh đậm chạy dọc từ vai xuống thân áo rồi đổi hướng theo nếp gấp ở tay. Phần tay dài và cổ cao gọn tạo vẻ chỉn chu, nhất là khi bạn thu nhẹ phần eo bằng thắt lưng.\n\nThử phối blouse cùng quần tây đen cạp cao và thắt lưng bản rộng như trong ảnh. Khi mặc với chân váy trơn, bạn có thể sơ vin rồi kéo nhẹ hai bên thân áo để có độ phồng vừa phải.",
+        "review_notes": [
+          "Các đường sọc tạo điểm nhấn rõ ở thân trên.",
+          "Mẫu này dễ phối nhất với quần hoặc váy trơn."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-shirt-02-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/silk-striped-blouse-fashion",
+            "download": "https://burst.shopifycdn.com/photos/silk-striped-blouse-fashion.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-shirt-02-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/striped-blouse-fashion",
+            "download": "https://burst.shopifycdn.com/photos/striped-blouse-fashion.jpg?width=1100",
+            "view": "?nh b? sung"
+          }
+        ]
+      },
+      {
+        "name": "Sơ mi dài tay hồng phấn",
+        "price": 359000,
+        "colors": [
+          "Hồng phấn"
+        ],
+        "description": "Nền hồng phấn nhạt làm nổi bật cổ bẻ và hàng cúc chạy thẳng xuống giữa áo. Thân sơ mi thả nhẹ ở eo, tay dài có thể để thẳng dưới áo vest hoặc xắn lên khi mặc riêng.\n\nPhối cùng quần tây xám và giày nâu cho ngày đi làm. Khi chuyển sang quần chinos màu kem, thử thả vạt ngoài quần và xắn hai bên tay áo tới cùng một độ cao dưới khuỷu.",
+        "review_notes": [
+          "Màu hồng lên nhẹ khi mặc với quần xám.",
+          "Nên là cổ tay sau khi phơi để giữ dáng gọn."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-shirt-03-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/mens-button-up-shirt-urban-fashion",
+            "download": "https://burst.shopifycdn.com/photos/mens-button-up-shirt-urban-fashion.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-shirt-03-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/mens-button-up-shirt-urban-fashion",
+            "download": "https://burst.shopifycdn.com/photos/mens-button-up-shirt-urban-fashion.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Sơ mi nữ trắng cổ chữ V",
+        "price": 329000,
+        "colors": [
+          "Trắng"
+        ],
+        "description": "Hai mép cổ mở thành chữ V mềm trên nền sơ mi trắng, dẫn xuống hàng cúc nhỏ ở giữa thân. Tay áo dài có thể xắn lên để lộ cổ tay, phần thân có độ thả vừa đủ để tạo nếp nhẹ khi sơ vin.\n\nVới jeans xanh nhạt, bạn có thể sơ vin riêng vạt trước rồi vuốt nhẹ hai bên hông. Khi đi làm, thử cài thêm một cúc cổ và sơ vin toàn bộ cùng quần tây cạp cao.",
+        "review_notes": [
+          "Cổ V và tay xắn nhìn tự nhiên với jeans.",
+          "Mình chọn áo lót màu da khi mặc dưới nắng."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-shirt-04-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/torso-of-a-person-in-a-white-dress-shirt-and-jeans",
+            "download": "https://burst.shopifycdn.com/photos/torso-of-a-person-in-a-white-dress-shirt-and-jeans.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-shirt-04-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/torso-of-a-person-in-a-white-dress-shirt-and-jeans",
+            "download": "https://burst.shopifycdn.com/photos/torso-of-a-person-in-a-white-dress-shirt-and-jeans.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Sơ mi nam trắng tay ngắn cổ mở",
+        "price": 319000,
+        "colors": [
+          "Trắng"
+        ],
+        "description": "Sơ mi trắng tay ngắn có cổ bẻ đặt thấp, hàng cúc cùng tông và phần thân gọn. Khi mở cúc trên cùng, hai bên cổ tạo khoảng chữ V nhỏ, phù hợp cho những ngày muốn mặc sơ mi mà vẫn thoáng ở cổ.\n\nQuần vải sáng màu và giày lười hợp cho bữa trưa cuối tuần. Khi cần chỉn chu hơn, bạn có thể phối cùng quần navy, sơ vin thẳng theo đường cúc. Nên giặt riêng với đồ trắng.",
+        "review_notes": [
+          "Phần cổ mở nhìn thoáng và kiểu tay dễ vận động.",
+          "Áo trắng nên mình tránh mặc áo lót tối màu."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-shirt-05-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/light-mens-dress-shirt",
+            "download": "https://burst.shopifycdn.com/photos/light-men-s-dress-shirt.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-shirt-05-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/light-mens-dress-shirt",
+            "download": "https://burst.shopifycdn.com/photos/light-men-s-dress-shirt.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Sơ mi xám sáng họa tiết nhỏ",
+        "price": 409000,
+        "colors": [
+          "Xám sáng họa tiết"
+        ],
+        "description": "Nhìn từ xa, áo có sắc xám sáng gần như đồng nhất. Khi nhìn gần, các họa tiết nhỏ phủ đều trên thân và cổ bẻ tạo hiệu ứng như những nét chấm xen kẽ. Phần cổ gọn giúp họa tiết hiện rõ ngay cả dưới áo khoác.\n\nMột chiếc quần tây màu than chì hoặc xanh navy sẽ làm nổi phần thân áo. Khi mặc với blazer, hãy chọn bề mặt trơn và để lộ một khoảng nhỏ ở cổ tay.",
+        "review_notes": [
+          "Họa tiết nhỏ đủ rõ khi nhìn gần.",
+          "Từ xa áo nhìn gần như trơn, hợp người thích đồ nhẹ nhàng."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-shirt-06-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/dapper-man-in-patterned-dress-shirt",
+            "download": "https://burst.shopifycdn.com/photos/dapper-man-in-patterned-dress-shirt.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-shirt-06-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/dapper-man-in-patterned-dress-shirt",
+            "download": "https://burst.shopifycdn.com/photos/dapper-man-in-patterned-dress-shirt.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Sơ mi cam đất cài cúc",
+        "price": 375000,
+        "colors": [
+          "Cam đất"
+        ],
+        "description": "Sơ mi cam đất có cổ bẻ với hai đầu cổ được giữ bằng cúc nhỏ. Hàng cúc sáng nổi trên nền vải ấm, tạo một đường thẳng gọn từ cổ xuống vạt áo.\n\nĐể nhấn vào sắc cam, hãy phối áo với denim xanh sẫm và một đôi boots nâu. Nếu muốn mặc như áo khoác mỏng, bạn có thể để mở hàng cúc, thêm áo thun trắng bên trong và chọn quần màu cát.",
+        "review_notes": [
+          "Cam đất lên đẹp khi phối với quần sẫm.",
+          "Mình giặt với nhóm đồ tông ấm để dễ phân loại."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-shirt-07-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/person-holds-up-an-orange-dress-shirt",
+            "download": "https://burst.shopifycdn.com/photos/person-holds-up-an-orange-dress-shirt.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-shirt-07-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/person-holds-up-an-orange-dress-shirt",
+            "download": "https://burst.shopifycdn.com/photos/person-holds-up-an-orange-dress-shirt.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Sơ mi xanh lam in họa tiết cổ điển",
+        "price": 439000,
+        "colors": [
+          "Xanh lam họa tiết"
+        ],
+        "description": "Họa tiết sáng lặp đều trên nền xanh lam, trải từ cổ bẻ qua thân và xuống hai tay dài. Những đường nét nhỏ đan xen tạo vẻ cổ điển, đặc biệt khi tay áo được xắn thành hai nếp rộng.\n\nVới mẫu sơ mi nhiều họa tiết này, hãy thử quần trơn màu đen hoặc xanh đậm và giày loafer. Một chiếc mũ vành nhỏ màu nâu sẽ tạo thêm điểm nhấn cho buổi dạo phố.",
+        "review_notes": [
+          "Cảnh xắn tay giúp mình thấy họa tiết ngoài thực tế.",
+          "Họa tiết khá rõ nên mình chỉ phối thêm phụ kiện đơn giản."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-shirt-08-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/man-rolls-up-sleeves",
+            "download": "https://burst.shopifycdn.com/photos/man-rolls-up-sleeves.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-shirt-08-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/man-rolls-up-shirt-sleeves",
+            "download": "https://burst.shopifycdn.com/photos/man-rolls-up-shirt-sleeves.jpg?width=1100",
+            "view": "?nh b? sung"
+          }
+        ]
+      },
+      {
+        "name": "Sơ mi đỏ rượu cúc tròn",
+        "price": 425000,
+        "colors": [
+          "Đỏ rượu"
+        ],
+        "description": "Sắc đỏ rượu đậm thay đổi nhẹ theo ánh sáng trên bề mặt vải có vân. Hàng cúc tròn nâu nằm dọc nẹp trước, tiệp với màu thân áo và nổi rõ hơn khi nhìn ở khoảng cách gần.\n\nKhi mặc riêng, kết hợp áo với quần tối màu và giày da nâu. Với cách mặc nhiều lớp, thử mở vài cúc trên cùng để lộ áo thun màu kem, giúp phần cổ và vai trông sáng hơn.",
+        "review_notes": [
+          "Cúc nâu và mặt vải nhìn rõ ở ảnh cận.",
+          "Tông đỏ trầm hơn khi đứng trong nhà."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-shirt-09-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/dark-red-shirt-with-wooden-buttons",
+            "download": "https://burst.shopifycdn.com/photos/dark-red-shirt-with-wooden-buttons.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-shirt-09-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/man-buttoning-a-dark-red-shirt",
+            "download": "https://burst.shopifycdn.com/photos/man-buttoning-a-dark-red-shirt.jpg?width=1100",
+            "view": "?nh b? sung"
+          }
+        ]
+      },
+      {
+        "name": "Sơ mi caro đỏ đen cho bé",
+        "price": 279000,
+        "colors": [
+          "Đỏ đen"
+        ],
+        "description": "Các ô caro đỏ đen bản lớn phủ đều thân và hai tay áo. Cổ bẻ cùng hàng cúc trước giúp bé có thể mặc sơ mi gọn gàng khi đến lớp hoặc mở cúc để khoác ngoài áo phông lúc đi chơi.\n\nQuần denim xanh và giày vải sáng màu rất dễ phối cùng nền caro. Khi chọn cỡ cho bé, nên so chiều dài tay áo với chiếc áo bé đang mặc vừa và chừa khoảng cử động ở vai.",
+        "review_notes": [
+          "Bé mặc cùng quần denim trông gọn, cổ áo vừa.",
+          "Khi mặc thêm áo dày bên trong nên chọn cỡ rộng hơn."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-shirt-10-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/plaid-shirt-for-kids",
+            "download": "https://burst.shopifycdn.com/photos/plaid-shirt-for-kids.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-shirt-10-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/plaid-shirt-for-kids",
+            "download": "https://burst.shopifycdn.com/photos/plaid-shirt-for-kids.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ],
+        "sizes": [
+          "100",
+          "110",
+          "120",
+          "130"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Khoác và áo ấm",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "products": [
+      {
+        "name": "Áo khoác denim xanh trung tính",
+        "price": 549000,
+        "colors": [
+          "Xanh denim"
+        ],
+        "description": "Áo khoác denim xanh có cổ bẻ, đường chỉ chạy dọc thân và phom rộng vừa đủ cho một lớp áo thun bên trong. Sắc xanh trung tính đặc biệt hợp với những gam ấm như đỏ gạch hoặc cam đất.\n\nBạn có thể mặc mở cúc cùng áo thun và quần kaki để đi dạo. Khi phối với chân váy dài, hãy xắn nhẹ hai bên tay áo và chọn túi nhỏ đeo vai để phần trên trông gọn hơn.",
+        "review_notes": [
+          "Màu denim đúng kiểu mình tìm và vai mặc thoải mái.",
+          "Vải có dáng đứng nên mình treo móc sau khi giặt."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-outer-01-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/woman-in-jean-jacket",
+            "download": "https://burst.shopifycdn.com/photos/woman-in-jean-jacket.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-outer-01-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/woman-in-jean-jacket",
+            "download": "https://burst.shopifycdn.com/photos/woman-in-jean-jacket.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Áo khoác denim chàm túi ngực",
+        "price": 599000,
+        "colors": [
+          "Chàm đậm"
+        ],
+        "description": "Nền denim chàm đậm làm rõ đường chỉ may tương phản quanh vai và nắp túi ngực. Cúc ánh đồng ở giữa nắp túi là điểm nhấn nhỏ, cùng tông với các đường chỉ trên thân áo.\n\nThử mặc áo khoác bên ngoài áo thun trắng ngà và quần màu cát. Nếu thích phối cả bộ denim, hãy chọn quần xanh nhạt hơn áo một vài tông để thấy rõ ranh giới giữa hai lớp màu.",
+        "review_notes": [
+          "Đường chỉ và nút túi nhìn chắc tay.",
+          "Mình giặt riêng lần đầu để giữ màu đồ sáng."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-outer-02-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/man-unbuttoning-jean-jacket",
+            "download": "https://burst.shopifycdn.com/photos/hotdog-pin-man-jean-jacket.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-outer-02-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/man-unbuttoning-jean-jacket",
+            "download": "https://burst.shopifycdn.com/photos/hotdog-pin-man-jean-jacket.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Áo khoác da đen ve lật",
+        "price": 789000,
+        "colors": [
+          "Đen"
+        ],
+        "description": "Ve áo lật bản rộng tạo hai đường chéo nổi bật trên nền đen bóng nhẹ. Phần vai dựng gọn, còn lớp áo bên trong hiện ra thành một khoảng chữ V khi bạn để mở thân trước.\n\nÁo thun trắng cổ tròn và quần kaki sáng màu sẽ làm rõ đường ve. Với đầm trơn, thử khoác hờ trên vai và chọn túi đen nhỏ cùng tông. Khi áo bám bụi, dùng khăn mềm lau nhẹ bề mặt.",
+        "review_notes": [
+          "Phần ve lên dáng đẹp khi khoác mở.",
+          "Mình treo móc bản rộng để vai áo giữ form."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-outer-03-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/model-with-leather-jacket-over-shoulders",
+            "download": "https://burst.shopifycdn.com/photos/model-with-leather-jacket-over-shoulders.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-outer-03-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/close-up-leather-jacket-over-shoulders",
+            "download": "https://burst.shopifycdn.com/photos/close-up-leather-jacket-over-shoulders.jpg?width=1100",
+            "view": "?nh b? sung"
+          }
+        ]
+      },
+      {
+        "name": "Áo khoác cam khóa kéo",
+        "price": 479000,
+        "colors": [
+          "Cam sáng"
+        ],
+        "description": "Sắc cam sáng và đường khóa kéo dọc thân là hai chi tiết dễ nhận ra của mẫu áo khoác này. Phom áo thoải mái, chừa khoảng trống để mặc thêm áo thun hoặc một lớp len mỏng khi trời mát.\n\nNếu muốn màu cam là điểm nhấn chính, hãy thử áo trong và quần cùng tông tối. Khi đi dạo ban ngày, bạn có thể đổi sang jeans xanh và mở nhẹ khóa để lộ phần cổ áo trắng.",
+        "review_notes": [
+          "Màu cam nổi và khóa kéo dùng dễ.",
+          "Mình ưu tiên quần tối để màu áo bớt lấn cả bộ."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-outer-04-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/woman-in-orange-zip-up-jacket",
+            "download": "https://burst.shopifycdn.com/photos/woman-in-orange-zip-up-jacket.jpeg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-outer-04-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/woman-in-orange-zip-up-jacket",
+            "download": "https://burst.shopifycdn.com/photos/woman-in-orange-zip-up-jacket.jpeg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Hoodie xám ghi có mũ",
+        "price": 379000,
+        "colors": [
+          "Xám ghi"
+        ],
+        "description": "Hoodie xám ghi có mũ liền, kiểu cổ chui và thân áo rộng. Các sợi xám đan xen trên nền sáng tạo hiệu ứng màu chuyển nhẹ, thấy rõ nhất ở nếp gấp quanh cổ và vai.\n\nVới những ngày trời mát, phối áo cùng jogger xám đậm và giày trắng. Bạn cũng có thể để lộ một đường cổ áo thun đen bên trong, tạo độ tương phản nhỏ mà vẫn giữ cả bộ đồ trong tông trung tính.",
+        "review_notes": [
+          "Phần mũ có dáng đẹp và cổ chui thoải mái.",
+          "Màu ghi sáng nên mình hay giặt cùng đồ sáng."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-outer-05-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/close-up-grey-marl-hoodie",
+            "download": "https://burst.shopifycdn.com/photos/close-up-grey-marl-hoodie.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-outer-05-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/close-up-grey-marl-hoodie",
+            "download": "https://burst.shopifycdn.com/photos/close-up-grey-marl-hoodie.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Áo măng tô màu cát ve rộng",
+        "price": 895000,
+        "colors": [
+          "Be cát"
+        ],
+        "description": "Ve rộng và thân áo dài buông thẳng tạo hai đường dọc ở phía trước chiếc măng tô màu cát. Khi mặc mở, phần ve nằm gọn trên vai và để lộ rõ những lớp áo bên trong.\n\nThử kết hợp với áo cổ tròn màu xám, jeans xanh và giày đế thấp cho ngày thường. Với quần tây đứng dáng, chọn áo trong cùng màu quần để tạo một dải màu liền mạch dưới lớp măng tô.",
+        "review_notes": [
+          "Ve áo và tông be cát rất dễ phối.",
+          "Người thấp nên kiểm tra chiều dài trước khi chọn cỡ."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-outer-06-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/man-poses-in-light-colored-overcoat",
+            "download": "https://burst.shopifycdn.com/photos/man-poses-in-light-colored-overcoat.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-outer-06-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/man-adjusting-light-tan-overcoat",
+            "download": "https://burst.shopifycdn.com/photos/man-adjusting-light-tan-overcoat.jpg?width=1100",
+            "view": "?nh b? sung"
+          }
+        ]
+      },
+      {
+        "name": "Hoodie nâu latte dáng rộng",
+        "price": 425000,
+        "colors": [
+          "Nâu latte"
+        ],
+        "description": "Hoodie nâu latte có sắc nâu pha xám dịu, phần mũ lớn tạo nếp mềm quanh cổ. Vai thả và thân rộng khiến áo hợp với những ngày muốn mặc một lớp ngoài thoải mái.\n\nPhối cùng quần kem ống thẳng và sneaker trắng để giữ bảng màu sáng. Nếu chọn jeans sẫm, thử thêm một chiếc túi màu nâu đậm và để lộ gấu áo thun trắng phía dưới hoodie.",
+        "review_notes": [
+          "Mũ rộng và phần vai mặc thoải mái.",
+          "Dáng rộng nên mình không cần tăng cỡ như thường lệ."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-outer-07-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/model-in-latte-colored-hoodie",
+            "download": "https://burst.shopifycdn.com/photos/model-in-latte-colored-hoodie.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-outer-07-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/model-in-latte-colored-hoodie",
+            "download": "https://burst.shopifycdn.com/photos/model-in-latte-colored-hoodie.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Áo gió xanh đen phối khối",
+        "price": 489000,
+        "colors": [
+          "Xanh lam phối đen"
+        ],
+        "description": "Mảng xanh lam sáng ở vai và tay áo nối với phần thân dưới màu đen qua một đường cắt ngang. Khóa kéo ở giữa cho phép mở rộng cổ áo khi vận động hoặc kéo cao để chắn gió nhẹ.\n\nChọn áo thun xám và quần thể thao đen để mảng xanh nổi rõ. Khi mặc mở khóa, hãy vuốt phẳng hai mép thân trước để đường phối màu nằm cân đối ở hai bên.",
+        "review_notes": [
+          "Mảng xanh lên rõ, khóa dùng nhanh.",
+          "Dáng gọn hơn hoodie nên mình chỉ mặc một lớp mỏng phía trong."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-outer-08-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/lightweight-mens-jacket",
+            "download": "https://burst.shopifycdn.com/photos/lightweight-mens-jacket.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-outer-08-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/lightweight-mens-jacket",
+            "download": "https://burst.shopifycdn.com/photos/lightweight-mens-jacket.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Áo len cổ cao màu kem",
+        "price": 445000,
+        "colors": [
+          "Kem"
+        ],
+        "description": "Cổ len cao vừa ôm quanh chân cổ, phần vai và thân áo cùng sắc kem dịu. Những đường dệt nổi nhỏ hiện rõ hơn khi ánh sáng chiếu nghiêng, tạo điểm nhấn cho bề mặt áo trơn.\n\nMặc cùng chân váy nâu đất và boots cổ thấp, hoặc phối với quần tây xám để đi làm. Sau khi giặt theo nhãn hướng dẫn, trải áo trên mặt phẳng thoáng và chỉnh lại dáng cổ để hạn chế giãn.",
+        "review_notes": [
+          "Cổ lên dáng ấm và mặt len nhìn rõ ở ảnh cận.",
+          "Mình phơi ngang vì sợ vai bị kéo dài."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-outer-09-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/close-up-of-model-wearing-cream-sweater",
+            "download": "https://burst.shopifycdn.com/photos/close-up-of-model-wearing-cream-sweater.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-outer-09-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/close-up-showing-detail-of-cream-sweater",
+            "download": "https://burst.shopifycdn.com/photos/close-up-showing-detail-of-cream-sweater.jpg?width=1100",
+            "view": "?nh b? sung"
+          }
+        ]
+      },
+      {
+        "name": "Áo khoác trắng bo cổ tay",
+        "price": 499000,
+        "colors": [
+          "Trắng"
+        ],
+        "description": "Áo khoác trắng có tay dài bo ở cổ tay và đường khóa chạy dọc phía trước. Phần thân phồng nhẹ để mặc thêm một lớp áo bên trong, còn mép tay thu gọn giúp bạn dễ đeo đồng hồ hoặc vòng tay.\n\nMột chiếc áo tối màu mặc bên trong sẽ tạo đường tương phản rõ dọc theo khóa áo. Với jeans xanh nhạt, thử kéo khóa đến giữa ngực và phối cùng giày trắng cho bộ đồ sáng màu.",
+        "review_notes": [
+          "Phần bo cổ tay giúp tay áo không vướng khi làm việc.",
+          "Màu trắng cần chú ý khi mặc cùng túi tối dễ ra màu."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-outer-10-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/close-up-woman-posing-in-white-casual-jacket",
+            "download": "https://burst.shopifycdn.com/photos/close-up-woman-posing-in-white-casual-jacket.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-outer-10-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/young-woman-posing-in-white-jacket",
+            "download": "https://burst.shopifycdn.com/photos/young-woman-posing-in-white-jacket.jpg?width=1100",
+            "view": "?nh b? sung"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Quần dài và quần shorts",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "products": [
+      {
+        "name": "Quần kaki be dáng thư giãn",
+        "price": 389000,
+        "colors": [
+          "Be kaki"
+        ],
+        "description": "Quần kaki màu be có ống rộng vừa phải và khoảng nới ở đùi, thích hợp cho những ngày phải ngồi lâu hoặc di chuyển nhiều. Sắc be ấm dễ kết hợp với cả áo trơn lẫn áo kẻ.\n\nThử sơ vin một chiếc áo sọc ngang rồi thêm thắt lưng nâu mảnh. Khi đi làm, bạn có thể đổi sang sơ mi trắng và giày loafer. Nếu muốn nếp quần rõ hơn, hãy là nhẹ theo đường ly ở nhiệt độ ghi trên nhãn.",
+        "review_notes": [
+          "Ống quần có khoảng rộng vừa khi ngồi.",
+          "Tông be nhìn đậm hơn khi chụp trong nhà."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-pants-01-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/a-model-in-khaki-trousers-and-a-striped-t-shirt",
+            "download": "https://burst.shopifycdn.com/photos/a-model-in-khaki-trousers-and-a-striped-t-shirt.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-pants-01-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/a-model-in-khaki-trousers-and-a-striped-t-shirt",
+            "download": "https://burst.shopifycdn.com/photos/a-model-in-khaki-trousers-and-a-striped-t-shirt.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Short denim xanh lai tua",
+        "price": 319000,
+        "colors": [
+          "Xanh denim trung"
+        ],
+        "description": "Short denim xanh có túi trước và phần gấu để tua nhẹ, tạo đường viền mềm quanh ống quần. Cạp vừa và sắc xanh trung tính hợp với áo phông in hình hoặc sơ mi khoác ngoài.\n\nBạn có thể sơ vin một bên gấu áo để lộ đường túi và phối thêm thắt lưng da. Khi giặt, lộn trái quần và tránh kéo những sợi tua ở gấu để giữ độ dài tự nhiên của đường viền.",
+        "review_notes": [
+          "Túi trước và đường gấu đúng như hình.",
+          "Gấu tua có vẻ bụi bặm, hợp mặc cuối tuần hơn."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-pants-02-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/womens-fashion-woman-denim-shorts-holding-pockets",
+            "download": "https://burst.shopifycdn.com/photos/womens-fashion-woman-denim-shorts-holding-pockets.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-pants-02-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/womens-fashion-woman-denim-shorts-holding-pockets",
+            "download": "https://burst.shopifycdn.com/photos/womens-fashion-woman-denim-shorts-holding-pockets.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Quần ống rộng sọc dọc xám trắng",
+        "price": 389000,
+        "colors": [
+          "Xám sọc trắng"
+        ],
+        "description": "Những đường sọc trắng nhỏ chạy suốt chiều dài ống quần trên nền xám. Phần ống rộng buông gần tới mu bàn chân, tạo nếp mềm khi đứng và xòe nhẹ theo bước đi.\n\nThử phối với áo trơn dáng gọn hoặc áo lửng vừa chạm cạp, để đường sọc hiện liền từ eo xuống gấu. Khi chọn giày, chú ý độ cao của đế để ống quần có khoảng cách vừa đủ với mặt đất.",
+        "review_notes": [
+          "Dáng ống rộng nhìn rõ khi bước đi.",
+          "Người thấp có thể phải chỉnh chiều dài gấu."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-pants-03-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/fashion-model-in-striped-pants",
+            "download": "https://burst.shopifycdn.com/photos/fashion-model-in-striped-pants.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-pants-03-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/fashion-model-in-striped-pants",
+            "download": "https://burst.shopifycdn.com/photos/fashion-model-in-striped-pants.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Short jean xanh nhạt cạp cao",
+        "price": 335000,
+        "colors": [
+          "Xanh denim nhạt"
+        ],
+        "description": "Sắc denim xanh nhạt và phần cạp cao là điểm nổi bật của chiếc quần short này. Ống ngắn để lộ phần đùi, còn đường túi và hàng đỉa thắt lưng tạo nét gọn quanh eo.\n\nCho một ngày đi chơi, hãy thử sơ mi trắng mở cổ, xắn tay và sơ vin vạt trước như trong ảnh. Khi mặc cùng áo thun ôm, bạn có thể thêm thắt lưng nâu và một chiếc túi đeo chéo nhỏ.",
+        "review_notes": [
+          "Màu denim nhạt nhìn nhẹ và dễ phối.",
+          "Mình đo lại vòng eo trước khi chọn cỡ."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-pants-04-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/jean-shorts-woman",
+            "download": "https://burst.shopifycdn.com/photos/jean-shorts-woman.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-pants-04-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/jean-shorts-woman",
+            "download": "https://burst.shopifycdn.com/photos/jean-shorts-woman.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Quần jeans xanh bạc cạp cao",
+        "price": 459000,
+        "colors": [
+          "Xanh bạc"
+        ],
+        "description": "Quần jeans cạp cao có lớp màu xanh bạc nhẹ ở mặt trước, làm rõ đường cong của túi và đường may quanh cạp. Sắc xanh vừa phải giúp quần dễ kết hợp với cả áo đen lẫn sơ mi sáng màu.\n\nNếu thích nhấn ở eo, thử sơ vin áo thun tối màu và luồn thắt lưng mảnh qua hàng đỉa quần. Với áo len rộng, chỉ cần gài nhẹ phần gấu trước để lộ một khoảng cạp.",
+        "review_notes": [
+          "Phần cạp đứng và màu bạc nhìn tự nhiên.",
+          "Mình giặt riêng trước khi mặc với áo trắng."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-pants-05-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/persons-in-blue-jeans-lays-their-hands-on-their-thighs",
+            "download": "https://burst.shopifycdn.com/photos/persons-in-blue-jeans-lays-their-hands-on-their-thighs.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-pants-05-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/persons-in-blue-jeans-lays-their-hands-on-their-thighs",
+            "download": "https://burst.shopifycdn.com/photos/persons-in-blue-jeans-lays-their-hands-on-their-thighs.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Quần jeans nam xanh đậm túi xéo",
+        "price": 499000,
+        "colors": [
+          "Xanh đậm"
+        ],
+        "description": "Jeans nam xanh đậm có phần cạp đứng và đường túi trước hơi xéo. Màu xanh sâu tạo nền cho những chi tiết nhỏ ở miệng túi và đường chỉ dọc thân quần.\n\nVới trang phục hằng ngày, thử áo thun xanh ô liu và giày vải sáng màu. Khi đi ăn tối, bạn có thể thay áo thun bằng sơ mi cổ mở, thêm áo khoác màu cát và thắt lưng cùng tông với giày.",
+        "review_notes": [
+          "Phần túi dùng tiện và màu xanh lên đậm.",
+          "Vải có độ đứng nên mình chọn cỡ dư một chút ở eo."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-pants-06-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/mens-fashion-hand-in-jeans-pocket",
+            "download": "https://burst.shopifycdn.com/photos/mens-fashion-hand-in-jeans-pocket.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-pants-06-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/mens-fashion-hand-in-jeans-pocket",
+            "download": "https://burst.shopifycdn.com/photos/mens-fashion-hand-in-jeans-pocket.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Quần jogger xám sáng dáng thoải mái",
+        "price": 359000,
+        "colors": [
+          "Xám sáng"
+        ],
+        "description": "Jogger xám sáng được nới ở phần đùi và thu gọn dần về phía cổ chân. Dáng quần tạo khoảng cử động khi ngồi xuống, bước lên bậc hoặc đi bộ ngoài phố.\n\nPhối cùng hoodie trắng và giày thể thao sáng màu để tạo một bộ đồ nhẹ nhàng cho buổi sáng. Nếu mặc với áo thun dài tay, thử thêm túi đeo chéo màu đen để tạo điểm nhấn trên nền xám.",
+        "review_notes": [
+          "Mặc ngồi lâu thoải mái ở vùng đầu gối.",
+          "Màu sáng dễ thấy vết bẩn nhỏ ở gấu."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-pants-07-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/man-on-stool-in-hoodie-and-sweatpants",
+            "download": "https://burst.shopifycdn.com/photos/man-on-stool-in-hoodie-and-sweatpants.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-pants-07-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/man-on-stool-in-hoodie-and-sweatpants",
+            "download": "https://burst.shopifycdn.com/photos/man-on-stool-in-hoodie-and-sweatpants.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Legging xanh teal phối mảng cong",
+        "price": 319000,
+        "colors": [
+          "Xanh teal đậm phối trắng"
+        ],
+        "description": "Legging xanh teal đậm có cạp cao và các mảng màu sáng uốn theo đường đùi. Phom ôm sát làm nổi phần phối màu khi bạn bước dài hoặc đổi tư thế trong buổi tập.\n\nThử áo tập trắng dáng lửng để lộ đường cong hai bên hông. Nếu muốn mặc kín hơn khi di chuyển, bạn có thể khoác thêm áo thun dài. Khi chọn cỡ, hãy kiểm tra độ ôm ở eo cả lúc đứng và khi ngồi.",
+        "review_notes": [
+          "Cạp ôm gọn và mảng sáng nhìn rõ khi đứng.",
+          "Mình chọn theo số đo hông để cạp không bị siết."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-pants-08-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/woman-wearing-teal-workout-leggings",
+            "download": "https://burst.shopifycdn.com/photos/woman-wearing-teal-workout-leggings.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-pants-08-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/woman-wearing-teal-workout-leggings",
+            "download": "https://burst.shopifycdn.com/photos/woman-wearing-teal-workout-leggings.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Quần nỉ xám bo gấu cho bé",
+        "price": 229000,
+        "colors": [
+          "Xám nhạt"
+        ],
+        "description": "Quần nỉ xám nhạt cho bé có cạp co giãn và gấu bo ở cả hai ống. Phần ống rộng nhẹ ở đùi rồi thu lại ở cổ chân, giúp gấu quần gọn khi bé đi giày và chạy nhảy.\n\nCó thể phối quần cùng áo phông màu nổi khi đi chơi hoặc hoodie cùng tông vào ngày mát. Khi thử cỡ, kiểm tra để cạp ôm vừa bụng và gấu nằm ở cổ chân, kể cả lúc bé ngồi xuống.",
+        "review_notes": [
+          "Phần gấu không vướng khi bé chạy.",
+          "Nên kiểm tra chiều dài chân nếu bé đang ở giữa hai cỡ."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-pants-09-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/child-grey-sweatpants",
+            "download": "https://burst.shopifycdn.com/photos/child-grey-sweatpants.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-pants-09-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/child-grey-sweatpants",
+            "download": "https://burst.shopifycdn.com/photos/child-grey-sweatpants.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ],
+        "sizes": [
+          "100",
+          "110",
+          "120",
+          "130"
+        ]
+      },
+      {
+        "name": "Quần jeans xanh mài cho bé",
+        "price": 289000,
+        "colors": [
+          "Xanh mài"
+        ],
+        "description": "Quần jeans cho bé có nền xanh sáng với các mảng mài bạc ở phía trước đùi. Thân ống gọn và gấu có thể xắn lên để lộ mặt trong màu nhạt hơn, tạo đường viền ở cổ chân.\n\nPhối quần với áo thun trắng và sơ mi caro đỏ đen khi đi chơi. Bạn có thể xắn một nếp nhỏ ở hai bên gấu rồi để bé bước thử vài bước để kiểm tra chiều dài và độ thoải mái.",
+        "review_notes": [
+          "Mảng mài rõ vừa phải và gấu xắn dễ.",
+          "Mình chọn theo chiều cao để gấu không quá dài."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-pants-10-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/distressed-kids-jeans",
+            "download": "https://burst.shopifycdn.com/photos/distressed-kids-jeans.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-pants-10-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/distressed-kids-jeans",
+            "download": "https://burst.shopifycdn.com/photos/distressed-kids-jeans.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ],
+        "sizes": [
+          "100",
+          "110",
+          "120",
+          "130"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Váy và đầm",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "products": [
+      {
+        "name": "??m hoa ?? xanh d?ng ng?n",
+        "price": 535000,
+        "colors": [
+          "Xanh ??m in hoa ??"
+        ],
+        "description": "Những bông hoa đỏ nhỏ nổi trên nền xanh đậm, trải đều từ hai tay dài xuống chân váy ngắn. Phần eo tạo nếp nhẹ, giúp thân trên ôm gọn trước khi xòe mềm ở gấu.\n\nMột đôi sandal màu kem và túi đeo vai trơn sẽ nhường điểm nhấn cho họa tiết hoa. Khi trời mát, bạn có thể thêm áo khoác denim ngắn ngang eo. Nên giặt nhẹ với nước mát và phơi mặt trái ở nơi thoáng.",
+        "review_notes": [
+          "M?u hoa ?? n?i v?a ?? tr?n n?n xanh.",
+          "D?ng v?y kh? ng?n n?n m?nh ki?m tra chi?u d?i tr??c khi ch?n."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-dress-01-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/person-in-a-floral-dress-stands-on-a-beach-facing-the-water",
+            "download": "https://burst.shopifycdn.com/photos/person-in-a-floral-dress-stands-on-a-beach-facing-the-water.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-dress-01-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/person-in-a-floral-dress-stands-on-a-beach-facing-the-water",
+            "download": "https://burst.shopifycdn.com/photos/person-in-a-floral-dress-stands-on-a-beach-facing-the-water.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Đầm xanh navy họa tiết chấm nhỏ",
+        "price": 479000,
+        "colors": [
+          "Xanh navy chấm nhỏ"
+        ],
+        "description": "Đầm xanh navy có họa tiết chấm nhỏ và phần vai sát nách gọn gàng. Lớp vải rủ nhẹ ở thân trên tạo nếp mềm quanh eo, còn những chấm sáng giúp nền xanh đậm trông bớt đơn điệu.\n\nKhi đi làm, bạn có thể khoác blazer màu kem và chọn giày bít mũi. Cho một bữa tối, thử bỏ lớp áo khoác, thêm khuyên tai ánh bạc và một chiếc ví cầm tay nhỏ.",
+        "review_notes": [
+          "Chấm nhỏ vừa phải và nền xanh nhìn nhẹ nhàng.",
+          "Mình thích khoác thêm áo mỏng khi mặc trong phòng lạnh."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-dress-02-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/woman-in-polka-dot-dress",
+            "download": "https://burst.shopifycdn.com/photos/woman-in-polka-dot-dress.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-dress-02-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/woman-in-polka-dot-dress",
+            "download": "https://burst.shopifycdn.com/photos/woman-in-polka-dot-dress.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Đầm đen hoa hồng dáng dài",
+        "price": 565000,
+        "colors": [
+          "Đen hoa hồng"
+        ],
+        "description": "Những cụm hoa hồng sắc đỏ và hồng nhạt nổi bật trên nền đầm đen. Khoảng cách giữa các cụm hoa để lộ những mảng đen dọc thân, làm rõ dáng váy dài buông theo từng bước chân.\n\nPhối đầm với sandal quai mảnh khi đi dạo hoặc thêm áo khoác kem ngắn ngang eo cho buổi tối. Một chiếc túi trơn lấy màu từ cánh hoa sẽ giúp tổng thể hài hòa mà vẫn có điểm nhấn.",
+        "review_notes": [
+          "Hoa nổi rõ trên nền đen và thân váy rơi tự nhiên.",
+          "Mình chọn phụ kiện ít màu vì họa tiết đã khá rõ."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-dress-03-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/womens-fashion-woman-in-dress-in-vineyard",
+            "download": "https://burst.shopifycdn.com/photos/womens-fashion-woman-in-dress-in-vineyard.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-dress-03-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/womens-fashion-woman-in-dress-in-vineyard",
+            "download": "https://burst.shopifycdn.com/photos/womens-fashion-woman-in-dress-in-vineyard.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Đầm ren tím tay lửng",
+        "price": 549000,
+        "colors": [
+          "Tím đậm"
+        ],
+        "description": "Bề mặt ren tím đậm hiện rõ nhất ở hai tay lửng và dọc thân váy. Dáng đầm gọn cùng phần cổ tròn để họa tiết ren giữ vai trò chính, đặc biệt khi nhìn gần.\n\nGiày bít mũi màu kem và khuyên tai nhỏ hợp với một buổi tiệc nhẹ. Khi đeo túi, nên chọn dây có bề mặt nhẵn và để ý cạnh khóa kim loại để hạn chế móc vào các mắt ren ở tay áo.",
+        "review_notes": [
+          "Mặt ren đẹp khi nhìn gần và tay lửng vừa vặn.",
+          "Mình giặt tay để phần ren ít bị móc vào đồ khác."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-dress-04-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/young-woman-in-purple-lace-dress",
+            "download": "https://burst.shopifycdn.com/photos/young-woman-in-purple-lace-dress.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-dress-04-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/young-woman-in-purple-lace-dress",
+            "download": "https://burst.shopifycdn.com/photos/young-woman-in-purple-lace-dress.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Đầm hè nền đen họa tiết nhỏ",
+        "price": 495000,
+        "colors": [
+          "Đen họa tiết"
+        ],
+        "description": "Họa tiết nhỏ màu sáng rải trên nền đen tạo độ tương phản vừa phải. Đầm có phần thân trên gọn, chân váy dài buông mềm và đường xẻ để lộ một khoảng chân khi bước đi.\n\nVới những buổi đi chơi ngoài trời, thử phối sandal đế thấp và túi nhỏ đeo vai. Khi trời chuyển mát, khoác thêm sơ mi sáng màu buộc nhẹ ở eo. Nên giặt nhẹ và phơi nơi thoáng.",
+        "review_notes": [
+          "Chân váy có độ rũ khi ngồi và khi đứng.",
+          "Họa tiết nhỏ sẽ rõ hơn dưới ánh sáng ngoài trời."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-dress-05-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/woman-wearing-summer-dress",
+            "download": "https://burst.shopifycdn.com/photos/woman-wearing-summer-dress.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-dress-05-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/woman-wearing-summer-dress",
+            "download": "https://burst.shopifycdn.com/photos/woman-wearing-summer-dress.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Đầm hoa sáng dáng ngắn",
+        "price": 459000,
+        "colors": [
+          "Kem in hoa"
+        ],
+        "description": "Đầm hoa nền kem có đường cổ trễ vai, lớp bèo mềm quanh ngực và phần gấu xòe trên gối. Những cụm hoa nhỏ trải đều trên nền sáng tạo cảm giác nhẹ nhàng khi váy chuyển động.\n\nĐể lộ phần vai, bạn có thể búi tóc thấp và chọn một đôi khuyên tai nhỏ. Sandal hồng nhạt hợp với màu hoa, còn giày vải trắng sẽ tiện hơn cho những buổi dạo phố dài.",
+        "review_notes": [
+          "Nền sáng lên hình nhẹ và hoa không quá dày.",
+          "Nếu thích dài qua gối thì mẫu này hơi ngắn."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-dress-06-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/woman-wearing-floral-dress",
+            "download": "https://burst.shopifycdn.com/photos/woman-wearing-floral-dress.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-dress-06-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/woman-wearing-floral-dress",
+            "download": "https://burst.shopifycdn.com/photos/woman-wearing-floral-dress.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Đầm maxi xanh lục cổ chữ V",
+        "price": 659000,
+        "colors": [
+          "Xanh lục đậm"
+        ],
+        "description": "Đầm maxi xanh lục có cổ chữ V, dây vai mảnh và chân váy dài rủ từ đường eo. Các nếp vải đổ dọc thân váy làm sắc xanh thay đổi theo ánh sáng mỗi khi bạn bước đi.\n\nMột đôi khuyên tai nhỏ và túi nâu trơn sẽ làm nổi phần cổ và màu váy. Khi thử đầm, hãy mang đôi giày dự định phối cùng để kiểm tra độ dài của tà ở cả phía trước và sau.",
+        "review_notes": [
+          "Tà váy chuyển động đẹp và tông xanh không quá chói.",
+          "Mình cần kiểm tra gấu khi mang giày đế thấp."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-dress-07-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/model-poses-in-long-green-maxi-dress",
+            "download": "https://burst.shopifycdn.com/photos/model-poses-in-long-green-maxi-dress.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-dress-07-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/model-smiles-and-walks-in-green-dress",
+            "download": "https://burst.shopifycdn.com/photos/model-smiles-and-walks-in-green-dress.jpg?width=1100",
+            "view": "?nh b? sung"
+          },
+          {
+            "file": "tamie-demo-dress-07-3.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/model-poses-in-long-green-maxi-dress",
+            "download": "https://burst.shopifycdn.com/photos/model-poses-in-long-green-maxi-dress.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Đầm đỏ san hô dáng xòe",
+        "price": 579000,
+        "colors": [
+          "Đỏ san hô"
+        ],
+        "description": "Sắc đỏ san hô trải đều trên thân đầm, nổi bật khi chụp ngoài trời. Phần eo thu nhẹ trước khi chân váy xòe rộng, tạo những nếp vải chuyển động theo mỗi lần xoay người.\n\nKhi đi chơi ban ngày, phối đầm cùng sandal sáng màu và túi nâu nhỏ. Nếu muốn nhấn ở eo, bạn có thể chọn thắt lưng mảnh cùng tông với giày để giữ độ xòe tự nhiên của chân váy.",
+        "review_notes": [
+          "Màu san hô nhìn nổi khi ra nắng.",
+          "Mình chọn phụ kiện trơn để đầm làm điểm nhấn."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-dress-08-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/woman-in-red-dress-stands-in-field-of-yellow",
+            "download": "https://burst.shopifycdn.com/photos/woman-in-red-dress-stands-in-field-of-yellow.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-dress-08-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/woman-in-red-dress-stands-in-field-of-yellow",
+            "download": "https://burst.shopifycdn.com/photos/woman-in-red-dress-stands-in-field-of-yellow.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Chân váy đỏ gạch buộc eo",
+        "price": 369000,
+        "colors": [
+          "Đỏ gạch"
+        ],
+        "description": "Chân váy đỏ gạch có phần thân rủ và dải buộc ở eo. Nút buộc tạo các nếp chéo nhẹ ở phía trước, giúp phần eo có điểm nhấn ngay cả khi mặc cùng áo thun trơn.\n\nThử sơ vin áo trắng rồi thắt dải vải hơi lệch sang một bên, để hai đầu dây rơi tự nhiên. Với áo sát nách màu kem, bạn có thể chọn sandal nâu và túi có quai ngắn cho một buổi đi dạo.",
+        "review_notes": [
+          "Phần đai dễ chỉnh và sắc đỏ gạch đúng ảnh.",
+          "Nên vuốt phẳng vị trí nút buộc để mặt váy rơi đẹp."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-dress-09-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/woman-in-white-shirt-and-red-skirt-against-cloth-backdrop",
+            "download": "https://burst.shopifycdn.com/photos/woman-in-white-shirt-and-red-skirt-against-cloth-backdrop.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-dress-09-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/woman-in-white-shirt-and-red-skirt-against-cloth-backdrop",
+            "download": "https://burst.shopifycdn.com/photos/woman-in-white-shirt-and-red-skirt-against-cloth-backdrop.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Chân váy hồng đất dáng ngắn",
+        "price": 345000,
+        "colors": [
+          "Hồng đất"
+        ],
+        "description": "Chân váy ngắn màu hồng đất có đường eo rõ và phần gấu gọn trên đùi. Tông hồng pha nâu dịu, dễ kết hợp với những bề mặt có độ nổi như áo len gân hoặc áo dệt kim mềm.\n\nKhi trời mát, thử phối áo len kem dáng rộng, gài nhẹ gấu trước vào eo váy rồi thêm tất be và giày loafer. Sơ mi trắng cùng giày đế thấp sẽ tạo cảm giác gọn gàng hơn cho ban ngày.",
+        "review_notes": [
+          "Hồng đất dễ phối với áo kem mình có sẵn.",
+          "Dáng ngắn nên mình xem chiều dài kỹ trước khi đặt."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-dress-10-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/close-up-pink-skirt-and-cream-top",
+            "download": "https://burst.shopifycdn.com/photos/close-up-pink-skirt-and-cream-top.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-dress-10-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/woman-wearing-cream-top-and-pink-skirt",
+            "download": "https://burst.shopifycdn.com/photos/woman-wearing-cream-top-and-pink-skirt.jpg?width=1100",
+            "view": "?nh b? sung"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Giày và boots",
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "products": [
+      {
+        "name": "Boots nâu buộc dây đế thấp",
+        "price": 699000,
+        "colors": [
+          "Nâu cognac"
+        ],
+        "description": "Boots cổ thấp màu nâu cognac có hàng dây buộc chéo trên mu bàn chân và phần đế sẫm màu. Đường viền quanh đế cùng các nếp gấp nhẹ ở mũi tạo nét cổ điển khi phối với denim.\n\nThử gập gấu jeans một đến hai nếp để lộ cổ giày, hoặc đi cùng quần kaki màu cát. Sau khi mang, bạn có thể dùng bàn chải mềm làm sạch bụi ở rãnh đế và lau riêng phần thân giày.",
+        "review_notes": [
+          "Màu nâu đi cùng denim đẹp và dây buộc dễ điều chỉnh.",
+          "Mình mang tất vừa để cổ giày không cọ vào chân."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-shoe-01-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/brown-boots-on-the-curb",
+            "download": "https://burst.shopifycdn.com/photos/brown-boots-on-the-curb.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-shoe-01-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/brown-boots-on-the-curb",
+            "download": "https://burst.shopifycdn.com/photos/brown-boots-on-the-curb.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ],
+        "sizes": [
+          "39",
+          "40",
+          "41",
+          "42",
+          "43"
+        ]
+      },
+      {
+        "name": "Sneaker đen trắng đế dày",
+        "price": 619000,
+        "colors": [
+          "Đen trắng"
+        ],
+        "description": "Các mảng đen trắng đan xen từ mũi đến gót tạo đường nét rõ khi nhìn từ trên xuống. Phần đế dày màu sáng làm nổi thân giày tối, đặc biệt khi đi cùng quần có gấu thu gọn.\n\nVới jogger, hãy chọn tất cùng màu thân giày để phần cổ chân liền mạch. Nếu phối với chân váy ngắn, thử tất trắng cao trên mắt cá và một chiếc áo thun trơn.",
+        "review_notes": [
+          "Đường đế dày rõ và giày nhìn chắc chân.",
+          "Mình đo chiều dài bàn chân trước khi chọn vì mũi khá gọn."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-shoe-02-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/black-and-white-sneakers-against-purple-and-white",
+            "download": "https://burst.shopifycdn.com/photos/black-and-white-sneakers-against-purple-and-white.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-shoe-02-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/fashionable-black-and-white-sneakers",
+            "download": "https://burst.shopifycdn.com/photos/fashionable-black-and-white-sneakers.jpg?width=1100",
+            "view": "?nh b? sung"
+          }
+        ],
+        "sizes": [
+          "36",
+          "37",
+          "38",
+          "39",
+          "40",
+          "41",
+          "42"
+        ]
+      },
+      {
+        "name": "Loafer mũi tròn đế thấp",
+        "price": 525000,
+        "colors": [
+          "Đen",
+          "Be sáng",
+          "Nâu da bò"
+        ],
+        "description": "Loafer dáng xỏ có mũi tròn, đế thấp và một dải ngang gọn trên mu bàn chân. Đường viền chạy quanh mũi làm rõ phom giày, từ bản đen cổ điển đến hai sắc be sáng và nâu da bò.\n\nQuần tây dài trên mắt cá giúp lộ trọn phần thân giày. Khi mặc với jeans, thử gập một nếp gấu nhỏ. Bạn nên thử giày với loại tất thường mang để kiểm tra độ ôm ở mu và gót chân.",
+        "review_notes": [
+          "Dáng xỏ tiện, dùng đi làm hằng ngày cũng hợp.",
+          "Màu be dễ thấy bụi nếu đi ngoài trời nhiều."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-shoe-03-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/loafers-leaning-along-white-wall",
+            "download": "https://burst.shopifycdn.com/photos/loafers-leaning-along-white-wall.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-shoe-03-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/loafers-leaning-along-white-wall",
+            "download": "https://burst.shopifycdn.com/photos/loafers-leaning-along-white-wall.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Boots lưới nâu hở mũi",
+        "price": 725000,
+        "colors": [
+          "Nâu đồng"
+        ],
+        "description": "Những dải dây nâu đồng đan dọc thân boots tạo thành khoảng hở ở hai bên và trên mu bàn chân. Phần mũi mở cùng các chi tiết khóa quanh cổ chân làm đôi giày nổi bật khi nhìn nghiêng.\n\nJeans xắn gấu hoặc đầm trơn dài trên mắt cá sẽ để lộ trọn đường đan. Khi cất giày, đặt hai chiếc cạnh nhau ở nơi khô thoáng và tránh đè lên phần dây để giữ phom.",
+        "review_notes": [
+          "Các dải đan lên chân đúng như ảnh và phần mũi thoáng.",
+          "Mình dành thêm thời gian chỉnh dây cho vừa chân."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-shoe-04-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/boots-on-blue",
+            "download": "https://burst.shopifycdn.com/photos/boots-on-blue.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-shoe-04-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/open-toe-boots-against-a-blue-background",
+            "download": "https://burst.shopifycdn.com/photos/open-toe-boots-against-a-blue-background.jpg?width=1100",
+            "view": "?nh b? sung"
+          }
+        ]
+      },
+      {
+        "name": "Boots nâu da bóng cổ lửng",
+        "price": 749000,
+        "colors": [
+          "Nâu hạt dẻ"
+        ],
+        "description": "Boots màu nâu hạt dẻ có bề mặt bóng nhẹ và phần cổ lửng tạo nếp mềm quanh mắt cá. Hàng dây buộc phía trước chạy dọc mu bàn chân, tạo đường nét rõ trên nền nâu ấm.\n\nPhối với jeans ôm gọn để lộ cổ giày hoặc để gấu quần vải xám chạm nhẹ mép trên của boots. Nếu giày dính nước, thấm khô bằng khăn mềm và để ráo tự nhiên ở nơi thoáng.",
+        "review_notes": [
+          "Màu hạt dẻ có độ ấm và bề mặt dễ lau.",
+          "Cổ lửng cần thử với loại tất bạn hay mang."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-shoe-05-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/boots-against-the-wall",
+            "download": "https://burst.shopifycdn.com/photos/boots-against-the-wall.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-shoe-05-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/boots-against-the-wall",
+            "download": "https://burst.shopifycdn.com/photos/boots-against-the-wall.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Boots ?en c? ng?n ?? th?p",
+        "price": 719000,
+        "colors": [
+          "?en"
+        ],
+        "description": "Đôi boots đen cổ ngắn có mũi khép gọn và đường viền sáng mảnh chạy quanh đế. Phần thân trơn tạo một mảng đen liền từ mũi lên cổ chân, nổi bật khi đi cùng quần hoặc váy sáng màu.\n\nBạn có thể phối boots với quần ống đứng có gấu chạm mép cổ giày. Khi mặc cùng chân váy trơn, thử thêm một chiếc túi đen nhỏ để nhắc lại màu giày. Lau sạch phần viền đế sau khi mang.",
+        "review_notes": [
+          "Vi?n ?? m?nh l?m ??i ?en tr?ng g?n khi ph?i qu?n ?ng ??ng.",
+          "M?i g?n n?n m?nh ?o ch?n tr??c khi ch?n c?."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-shoe-06-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/black-and-nude-boots-on-red",
+            "download": "https://burst.shopifycdn.com/photos/black-and-nude-boots-on-red.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-shoe-06-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/black-and-nude-boots-on-red",
+            "download": "https://burst.shopifycdn.com/photos/black-and-nude-boots-on-red.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Giày ánh bạc đi tiệc",
+        "price": 649000,
+        "colors": [
+          "Bạc ánh kim"
+        ],
+        "description": "Bề mặt ánh bạc phản chiếu màu sắc xung quanh, rõ nhất ở mũi giày và hai bên thân khi bước dưới ánh đèn. Hàng dây buộc cùng tông mang nét khỏe khoắn cho một đôi giày có lớp hoàn thiện nổi bật.\n\nĐể đôi giày làm điểm nhấn, thử quần đen cắt gấu hoặc đầm trơn có độ dài trên mắt cá. Sau khi mang, cất từng chiếc vào túi vải mềm để bề mặt ánh kim ít bị cọ xát.",
+        "review_notes": [
+          "Màu bạc bắt sáng khi mặc đồ màu tối.",
+          "Đây là đôi nổi bật, mình để dành cho dịp đi tiệc."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-shoe-07-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/her-silver-shoes-nestle-amongst-the-confetti",
+            "download": "https://burst.shopifycdn.com/photos/her-silver-shoes-nestle-amongst-the-confetti.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-shoe-07-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/her-silver-shoes-nestle-amongst-the-confetti",
+            "download": "https://burst.shopifycdn.com/photos/her-silver-shoes-nestle-amongst-the-confetti.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Cao gót đen quai cổ chân",
+        "price": 589000,
+        "colors": [
+          "Đen"
+        ],
+        "description": "Giày cao gót đen có mũi nhọn, thân khoét hai bên và những dải quai ôm quanh cổ chân. Phần quai tạo các đường chéo trên mu bàn chân, hiện rõ khi bạn bước đi hoặc ngồi xuống.\n\nHãy thử phối cùng jeans xắn gấu như trong ảnh hoặc chân váy dài qua gối. Khi mang, chỉnh hai bên quai vừa ôm, kiểm tra phần gót và bước thử vài bước trước khi cố định dây.",
+        "review_notes": [
+          "Quai cổ chân cho mình cảm giác chắc hơn khi đi.",
+          "Mình cần đi thử trong nhà trước vì gót khá cao."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-shoe-08-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/high-heels-on-steps",
+            "download": "https://burst.shopifycdn.com/photos/high-heels-on-steps.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-shoe-08-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/high-heels-on-steps",
+            "download": "https://burst.shopifycdn.com/photos/high-heels-on-steps.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Cao gót đen hở mũi gót trụ",
+        "price": 599000,
+        "colors": [
+          "Đen"
+        ],
+        "description": "Mẫu cao gót đen có phần thân ôm mu bàn chân, mũi hở và quai vòng ra sau gót. Khối gót trụ tạo đường nét rõ khi nhìn nghiêng, cân đối với phần thân trước bản rộng.\n\nQuần tây lửng hoặc chân váy midi sẽ để lộ quai sau và dáng gót. Khi thử giày, đặt bàn chân sát về phía gót rồi kiểm tra để các ngón chân nằm gọn trong phần đế phía trước.",
+        "review_notes": [
+          "Phần mũi hở vừa và dáng gót khá gọn.",
+          "Mình lau đế trước khi cất để không dây bụi lên thân."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-shoe-09-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/heels-and-flowers",
+            "download": "https://burst.shopifycdn.com/photos/heels-and-flowers.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-shoe-09-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/heels-and-flowers",
+            "download": "https://burst.shopifycdn.com/photos/heels-and-flowers.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Boots cao gót nâu buộc dây",
+        "price": 765000,
+        "colors": [
+          "Nâu caramel"
+        ],
+        "description": "Boots màu nâu caramel có phần dây đan chạy từ mu bàn chân lên cổ, kết hợp những khoảng hở hai bên thân. Gót cao và mũi mở tạo dáng thanh khi nhìn nghiêng, còn dây buộc giúp điều chỉnh độ ôm.\n\nPhối cùng jeans gập gấu hoặc váy ngắn để thấy trọn phần dây. Khi mang, nới dây từ trên xuống rồi siết dần từ mu bàn chân lên trên, tránh kéo mạnh vào một điểm trên thân giày.",
+        "review_notes": [
+          "Dây chạy dọc thân tạo điểm nhấn rõ khi phối jeans.",
+          "Kiểu gót này hợp đi những buổi ít phải đứng lâu."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-shoe-10-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/standing-by-a-window-in-heels",
+            "download": "https://burst.shopifycdn.com/photos/standing-by-a-window-in-heels.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-shoe-10-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/standing-by-a-window-in-heels",
+            "download": "https://burst.shopifycdn.com/photos/standing-by-a-window-in-heels.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Túi xách và balo",
+    "sizes": [
+      "Một cỡ"
+    ],
+    "products": [
+      {
+        "name": "Balo đen nắp gập khóa ánh vàng",
+        "price": 499000,
+        "colors": [
+          "Đen ánh vàng"
+        ],
+        "description": "Balo đen phom đứng có nắp gập bo nhẹ ở hai góc. Thanh kim loại ánh vàng nằm ngang trên nắp, kết hợp với hai đầu dây rủ dọc thân tạo điểm nhấn nổi bật trên nền đen.\n\nKhi đi làm, bạn có thể phối balo với sơ mi sáng và quần tây. Với bộ đồ cuối tuần, thử áo khoác denim và giày thể thao. Nên đặt đồ nặng sát lưng và chỉnh hai quai đều nhau khi đeo.",
+        "review_notes": [
+          "Nắp gập và chi tiết ánh vàng lên hình đẹp.",
+          "Dáng đứng nên mình tránh nhồi đồ quá dày."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-bag-01-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/gold-zipper-on-black-fashion-backpack",
+            "download": "https://burst.shopifycdn.com/photos/gold-zipper-on-black-fashion-backpack.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-bag-01-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/gold-zipper-on-black-fashion-backpack",
+            "download": "https://burst.shopifycdn.com/photos/gold-zipper-on-black-fashion-backpack.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Túi đeo chéo đỏ dây xích",
+        "price": 399000,
+        "colors": [
+          "Đỏ tươi"
+        ],
+        "description": "Túi đeo chéo đỏ tươi có dáng chữ nhật, nắp gập và khóa kim loại đặt chính giữa. Dây xích ánh vàng tạo một đường sáng dọc thân túi, cùng tông với mặt khóa phía trước.\n\nKhi đi ăn tối, thử đeo túi bên hông trên nền đầm đen hoặc áo khoác màu kem. Để giữ đường nắp phẳng, ưu tiên những món nhỏ như thẻ, son và điện thoại vừa với lòng túi.",
+        "review_notes": [
+          "Dây xích và khóa vàng nhìn rõ như ảnh.",
+          "Mình đổi sang ví nhỏ để dễ xếp đồ."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-bag-02-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/bright-red-purse-with-gold",
+            "download": "https://burst.shopifycdn.com/photos/bright-red-purse-with-gold.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-bag-02-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/red-purse-with-gold-chain",
+            "download": "https://burst.shopifycdn.com/photos/red-purse-with-gold-chain.jpg?width=1100",
+            "view": "?nh b? sung"
+          },
+          {
+            "file": "tamie-demo-bag-02-3.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/bright-red-purse-with-gold",
+            "download": "https://burst.shopifycdn.com/photos/bright-red-purse-with-gold.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Balo đen dáng tròn hai ngăn",
+        "price": 459000,
+        "colors": [
+          "Đen"
+        ],
+        "description": "Balo đen có phần đỉnh bo tròn, ngăn chính mở từ phía trên và ngăn khóa kéo nằm ngang ở mặt trước. Các đường khóa cùng tông với thân túi, giúp mặt ngoài trông gọn khi đeo.\n\nBạn có thể để ví và đồ cá nhân trong ngăn chính, dành ngăn ngoài cho chìa khóa hoặc hộp tai nghe để dễ lấy khi di chuyển. Chỉnh hai quai sau vừa vai để balo nằm cân ở giữa lưng.",
+        "review_notes": [
+          "Ngăn trước tiện cất đồ nhỏ và thân lên dáng gọn.",
+          "Mình chưa thử đựng đồ cồng kềnh vì mẫu này khá gọn."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-bag-03-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/backpack-in-black",
+            "download": "https://burst.shopifycdn.com/photos/backpack-in-black.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-bag-03-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/black-fashion-backpack",
+            "download": "https://burst.shopifycdn.com/photos/black-fashion-backpack.jpg?width=1100",
+            "view": "?nh b? sung"
+          }
+        ]
+      },
+      {
+        "name": "Ví cầm tay nâu nắp phong bì",
+        "price": 329000,
+        "colors": [
+          "Nâu caramel"
+        ],
+        "description": "Chiếc ví cầm tay màu caramel có thân ngang và nắp gập tựa phong bì. Hai đường may chéo gặp mép nắp ở phía trước, tạo nét hình học nhẹ trên bề mặt trơn.\n\nVí hợp với đầm màu kem hoặc bộ quần áo trắng ngà trong những buổi tiệc gọn nhẹ. Xếp thẻ và đồ cá nhân nhỏ thành một lớp mỏng để nắp khép phẳng, giữ đường nét của ví khi cầm trên tay.",
+        "review_notes": [
+          "Nắp gập nhìn gọn khi cầm cùng váy.",
+          "Mình hạn chế mang ví dài bên trong để thân không bị phồng."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-bag-04-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/light-brown-clutch",
+            "download": "https://burst.shopifycdn.com/photos/light-brown-clutch.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-bag-04-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/brown-clutch-gently-held",
+            "download": "https://burst.shopifycdn.com/photos/brown-clutch-gently-held.jpg?width=1100",
+            "view": "?nh b? sung"
+          }
+        ]
+      },
+      {
+        "name": "Túi vai nâu cam nắp cong",
+        "price": 389000,
+        "colors": [
+          "Nâu cam"
+        ],
+        "description": "Túi vai màu nâu cam có thân ngang, nắp gập uốn cong và dây đeo mảnh cùng tông. Hai đường may đi từ mép nắp xuống đáy túi tạo nếp gấp nhẹ ở hai góc trước.\n\nPhối túi với sơ mi trắng và denim xanh để sắc nâu ấm nổi bật. Khi mặc đầm kem, bạn có thể chọn sandal cùng màu dây túi. Sau khi dùng, vuốt phẳng nắp rồi cất túi trong bao vải.",
+        "review_notes": [
+          "Màu nâu cam lên rõ và dây vai dễ phối đồ.",
+          "Mình để ít đồ để nắp giữ được nếp cong."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-bag-05-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/brown-purse-with-shoulder-strap",
+            "download": "https://burst.shopifycdn.com/photos/brown-purse-with-shoulder-strap.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-bag-05-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/brown-purse-with-shoulder-strap",
+            "download": "https://burst.shopifycdn.com/photos/brown-purse-with-shoulder-strap.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Túi hồng phấn nắp bo tua rua",
+        "price": 369000,
+        "colors": [
+          "Hồng phấn"
+        ],
+        "description": "Nắp túi hồng phấn bo tròn với đường viền lượn nhẹ phía trước. Cụm tua rua cùng màu ở bên hông chuyển động theo bước chân, bên cạnh những chi tiết kim loại nhỏ trên quai đeo.\n\nDáng túi gọn hợp với váy hoa sáng màu hoặc áo trắng và jeans cạp cao. Khi cất túi, đặt phần tua nằm thẳng bên ngoài thân để các sợi giữ được độ rủ tự nhiên.",
+        "review_notes": [
+          "Màu hồng dịu và tua rua nhìn rõ lúc đeo.",
+          "Túi nhỏ nên mình chỉ mang đồ cần dùng."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-bag-06-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/light-pink-purse",
+            "download": "https://burst.shopifycdn.com/photos/light-pink-purse.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-bag-06-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/pink-purse-with-tassel",
+            "download": "https://burst.shopifycdn.com/photos/pink-purse-with-tassel.jpg?width=1100",
+            "view": "?nh b? sung"
+          },
+          {
+            "file": "tamie-demo-bag-06-3.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/over-the-shoulder-pink-purse",
+            "download": "https://burst.shopifycdn.com/photos/over-the-shoulder-pink-purse.jpg?width=1100",
+            "view": "?nh b? sung"
+          }
+        ]
+      },
+      {
+        "name": "Túi tròn hình lát chanh",
+        "price": 319000,
+        "colors": [
+          "Vàng chanh"
+        ],
+        "description": "Chiếc túi tròn màu vàng được chia thành từng múi bằng các đường viền trắng, gợi hình một lát chanh cắt ngang. Dây đeo đồng màu và mép túi tròn tạo thành đường nét vui mắt khi nhìn từ phía trước.\n\nThử phối với váy trắng hoặc áo thun và quần denim trong những buổi đi chơi. Vì lòng túi bo tròn, bạn có thể ưu tiên ví thẻ, son và những món nhỏ dễ xếp theo đường cong của túi.",
+        "review_notes": [
+          "Hình lát chanh nổi và dễ phối với áo trắng.",
+          "Túi tròn nên chiếc ví dài của mình không vừa."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-bag-07-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/lemon-purse",
+            "download": "https://burst.shopifycdn.com/photos/lemon-purse.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-bag-07-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/lemon-purse-being-worn",
+            "download": "https://burst.shopifycdn.com/photos/lemon-purse-being-worn.jpg?width=1100",
+            "view": "?nh b? sung"
+          }
+        ]
+      },
+      {
+        "name": "Túi nâu trầm khóa vuông",
+        "price": 429000,
+        "colors": [
+          "Nâu trầm"
+        ],
+        "description": "Túi đeo chéo nâu trầm có bề mặt vân nhỏ, nắp phẳng và khóa vuông sẫm màu. Dây đeo tiệp với thân túi, giúp hình khối của mặt khóa trở thành chi tiết dễ nhận ra nhất.\n\nMàu nâu trầm hợp với quần sáng và sơ mi xanh nhạt khi đi làm. Khi đi cà phê, thử đeo chéo bên ngoài áo len kem và để túi nằm sát hông, phần khóa hướng ra ngoài.",
+        "review_notes": [
+          "Màu nâu trầm sang, khóa vuông không quá phô.",
+          "Dây nên sắp lại trong túi khi cất để tránh gập nếp."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-bag-08-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/brown-purse-with-black-detail",
+            "download": "https://burst.shopifycdn.com/photos/brown-purse-with-black-detail.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-bag-08-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/brown-purse-worn-over-the-shoulder",
+            "download": "https://burst.shopifycdn.com/photos/brown-purse-worn-over-the-shoulder.jpg?width=1100",
+            "view": "?nh b? sung"
+          }
+        ]
+      },
+      {
+        "name": "Túi đen mềm hai kiểu quai",
+        "price": 489000,
+        "colors": [
+          "Đen"
+        ],
+        "description": "Thân túi mềm tạo những nếp rủ nhẹ dưới quai cầm. Dây đeo dài đi kèm và các chi tiết kim loại ở hai bên cho phép bạn chuyển từ cầm tay sang đeo vai khi cần rảnh tay.\n\nKhi mang cùng blazer, thử dùng quai ngắn để túi nằm gọn ở khuỷu tay. Nếu đi bộ nhiều, chuyển sang dây dài và xếp đồ đều hai bên. Có thể lót giấy mềm trong lòng túi khi cất để giữ dáng.",
+        "review_notes": [
+          "Mình đổi được giữa cầm tay và đeo vai rất tiện.",
+          "Thân mềm sẽ xẹp nhẹ khi để trống."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-bag-09-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/black-tote-with-strap-options",
+            "download": "https://burst.shopifycdn.com/photos/black-tote-with-strap-options.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-bag-09-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/black-tote-with-strap-options",
+            "download": "https://burst.shopifycdn.com/photos/black-tote-with-strap-options.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Balo vải kaki nắp khóa cài",
+        "price": 459000,
+        "colors": [
+          "Kaki ô liu"
+        ],
+        "description": "Balo vải kaki màu ô liu có nắp gập, quai cài và khóa kim loại ở mặt trước. Bề mặt vải với những nếp gấp tự nhiên tạo cảm giác mộc mạc, hợp với đồ denim và các gam màu đất.\n\nĐể đi học hoặc đi dạo, thử kết hợp balo với sơ mi trắng ngà và quần nâu. Khi đóng nắp, chỉnh đều hai quai cài để mép nắp nằm thẳng. Dùng khăn mềm chấm nhẹ lên vết bẩn cục bộ.",
+        "review_notes": [
+          "Chất vải có vẻ mộc và tông kaki dễ mặc.",
+          "Mình vệ sinh bằng khăn thay vì giặt ngâm."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-bag-10-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/enamel-pin-on-vintage-backpack",
+            "download": "https://burst.shopifycdn.com/photos/pineapple-pin-hipster-backpack.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-bag-10-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/enamel-pin-on-vintage-backpack",
+            "download": "https://burst.shopifycdn.com/photos/pineapple-pin-hipster-backpack.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Phụ kiện thời trang",
+    "sizes": [
+      "Một cỡ"
+    ],
+    "products": [
+      {
+        "name": "Đồng hồ mặt sáng dây nâu",
+        "price": 659000,
+        "colors": [
+          "Nâu phối vàng"
+        ],
+        "description": "Đồng hồ có mặt tròn sáng màu, viền ánh vàng mảnh và dây đeo nâu ấm. Sự chuyển màu từ mặt số sang dây đeo tạo một điểm nhấn vừa phải khi đồng hồ thấp thoáng dưới cổ tay áo.\n\nBạn có thể xắn nhẹ sơ mi màu be hoặc phối với blazer nâu nhạt để lộ phần viền vàng. Sau khi đeo, lau khô mặt và dây bằng khăn mềm rồi cất riêng để hạn chế va chạm với trang sức.",
+        "review_notes": [
+          "Mặt sáng dễ đọc và dây nâu hợp với sơ mi be.",
+          "Khi đeo mình tránh để dây tiếp xúc nước."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-accessory-01-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/close-up-of-classic-gold-and-leather-watch",
+            "download": "https://burst.shopifycdn.com/photos/close-up-of-classic-gold-and-leather-watch.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-accessory-01-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/close-up-of-classic-gold-and-leather-watch",
+            "download": "https://burst.shopifycdn.com/photos/close-up-of-classic-gold-and-leather-watch.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Đồng hồ đen mặt tròn tối giản",
+        "price": 599000,
+        "colors": [
+          "Đen"
+        ],
+        "description": "Mặt tròn màu đen nối liền với dây đeo tối màu, làm nổi những đường kim mảnh trên nền mặt số. Kiểu dáng ít chi tiết hợp với người thích đeo một món phụ kiện duy nhất ở cổ tay.\n\nThử phối cùng sơ mi trắng để tạo độ tương phản hoặc chọn áo thun đen cho một bộ đồ cùng tông. Dùng khăn mềm khô lau dấu tay trên mặt kính trước khi cất.",
+        "review_notes": [
+          "Dáng mặt tròn gọn và dễ phối đồ tối.",
+          "Mặt đen nhìn rõ hơn ở chỗ có đủ sáng."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-accessory-02-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/mens-fashion-watch",
+            "download": "https://burst.shopifycdn.com/photos/mens-fashion-watch.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-accessory-02-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/mens-fashion-watch",
+            "download": "https://burst.shopifycdn.com/photos/mens-fashion-watch.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Kính gọng đen tròng hồng phản quang",
+        "price": 249000,
+        "colors": [
+          "Đen phối hồng"
+        ],
+        "description": "Gọng đen mảnh bao quanh tròng kính chuyển sắc từ hồng sang vàng nhạt. Lớp phản chiếu đổi sắc theo góc nhìn, tạo điểm nhấn gần khuôn mặt ngay cả khi bạn mặc trang phục đơn sắc.\n\nKết hợp kính với áo thun trắng và denim sáng cho một buổi dạo phố. Khi tháo kính, dùng hai tay giữ càng kính, lau tròng bằng khăn chuyên dụng và cất trong hộp để tránh trầy xước.",
+        "review_notes": [
+          "Tròng hồng hiện rõ và gọng đen dễ phối.",
+          "Màu phản chiếu thay đổi tùy góc nhìn."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-accessory-03-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/pink-sunglasses-on-white",
+            "download": "https://burst.shopifycdn.com/photos/pink-sunglasses-on-white.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-accessory-03-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/pink-sunglasses-on-white",
+            "download": "https://burst.shopifycdn.com/photos/pink-sunglasses-on-white.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Kính gọng trắng bản lớn",
+        "price": 269000,
+        "colors": [
+          "Trắng"
+        ],
+        "description": "Gọng trắng bản lớn bao quanh tròng tối, các góc được bo nhẹ và phần càng có chi tiết màu đen ở sát bản lề. Kiểu dáng nổi bật cả khi nhìn trực diện lẫn nhìn nghiêng.\n\nThử phối với áo trơn màu be, tóc buộc gọn và một chiếc túi sáng màu để làm rõ đường gọng. Khi mang theo trong túi xách, nên cất kính vào hộp cứng để hạn chế lực ép lên hai càng.",
+        "review_notes": [
+          "Gọng trắng nổi bật, lên ảnh rõ.",
+          "Mẫu bản lớn nên mình thử góc nhìn nghiêng trước khi chọn."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-accessory-04-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/portrait-of-a-woman-wearing-bold-white-sunglasses",
+            "download": "https://burst.shopifycdn.com/photos/portrait-of-a-woman-wearing-bold-white-sunglasses.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-accessory-04-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/portrait-of-a-woman-wearing-bold-white-sunglasses",
+            "download": "https://burst.shopifycdn.com/photos/portrait-of-a-woman-wearing-bold-white-sunglasses.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Kính tròn ánh bạc phong cách cổ điển",
+        "price": 259000,
+        "colors": [
+          "Bạc"
+        ],
+        "description": "Cặp tròng tròn ánh bạc được bao quanh bởi đường gọng mảnh, gợi kiểu kính cổ điển. Ánh phản chiếu thay đổi nhẹ theo hướng nhìn, rõ hơn khi phối cùng áo tối màu.\n\nMột chiếc áo khoác denim và áo thun đen sẽ làm nổi phần gọng sáng. Khi đặt kính xuống, hãy để mặt tròng hướng lên trên. Dùng khăn lau kính mềm và cất riêng với chìa khóa hoặc các phụ kiện kim loại.",
+        "review_notes": [
+          "Mặt tròn và ánh bạc nhìn khác hẳn kính gọng vuông thường dùng.",
+          "Tròng phản sáng rõ ngoài trời nên bề mặt dễ thấy dấu tay."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-accessory-05-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/womans-steampunk-sunglasses",
+            "download": "https://burst.shopifycdn.com/photos/womans-steampunk-sunglasses.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-accessory-05-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/womans-steampunk-sunglasses",
+            "download": "https://burst.shopifycdn.com/photos/womans-steampunk-sunglasses.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Khuyên tai hoa nổi ánh vàng",
+        "price": 229000,
+        "colors": [
+          "Vàng champagne"
+        ],
+        "description": "Khuyên tai có dáng hoa nổi, các cánh nhỏ xếp thành nhiều lớp quanh phần nhụy. Sắc vàng champagne bắt sáng dọc theo những đường gân trên cánh, tạo chiều sâu cho bông hoa khi nhìn nghiêng.\n\nThử búi tóc thấp hoặc vén tóc sau tai để lộ trọn phần hoa. Khi kết hợp cùng áo trễ vai, bạn có thể chọn một sợi dây chuyền thật mảnh. Cất hai chiếc ở ngăn riêng để các cánh hoa ít cọ vào nhau.",
+        "review_notes": [
+          "Hình hoa lên rõ và hợp khi vén tóc.",
+          "Mình chọn mặc cùng áo cổ trơn để khuyên nổi hơn."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-accessory-06-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/ear-close-up-with-a-light-brown-statement-earring",
+            "download": "https://burst.shopifycdn.com/photos/ear-close-up-with-a-light-brown-statement-earring.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-accessory-06-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/ear-close-up-with-a-light-brown-statement-earring",
+            "download": "https://burst.shopifycdn.com/photos/ear-close-up-with-a-light-brown-statement-earring.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Khăn xám đào chuyển tông",
+        "price": 229000,
+        "colors": [
+          "Xám phối cam đào"
+        ],
+        "description": "Khăn phối những mảng xám với sắc cam đào chuyển từ nhạt sang đậm. Tùy cách gấp, bạn có thể để phần màu ấm nằm sát khuôn mặt hoặc đưa mảng xám ra trước cho bộ đồ dịu hơn.\n\nVới áo khoác đen, thử quấn lỏng một vòng rồi thả hai vạt dài ngắn khác nhau. Khi mặc cùng sơ mi sáng màu, gấp khăn theo đường chéo và chỉnh các nếp ở cổ để lộ từng lớp màu.",
+        "review_notes": [
+          "Mảng đào phối với áo đen nhìn nhẹ nhàng.",
+          "Mình giặt nhẹ để phần mép khăn giữ nếp."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-accessory-07-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/grey-and-peach-scarf-product",
+            "download": "https://burst.shopifycdn.com/photos/grey-and-peach-scarf-product.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-accessory-07-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/grey-and-peach-scarf-product",
+            "download": "https://burst.shopifycdn.com/photos/grey-and-peach-scarf-product.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Khăn vàng xám viền tua",
+        "price": 235000,
+        "colors": [
+          "Vàng phối xám"
+        ],
+        "description": "Sắc vàng sáng xen giữa những mảng xám đậm và trắng ngà, tạo các dải màu khác nhau ở mỗi nếp gấp. Tua nhỏ dọc mép khăn làm đường viền trông mềm hơn khi buông trước ngực.\n\nChoàng khăn bên ngoài áo khoác tối màu để làm nổi mảng vàng. Nếu mặc cùng áo len kem, bạn có thể quấn một vòng và đưa phần xám ra ngoài. Vuốt thẳng các sợi tua trước khi gấp khăn cất đi.",
+        "review_notes": [
+          "Tua nhỏ và các mảng vàng đúng như mình xem.",
+          "Mình gấp lỏng để mặt khăn ít bị hằn nếp."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-accessory-08-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/yellow-and-grey-scarf-product",
+            "download": "https://burst.shopifycdn.com/photos/yellow-and-grey-scarf-product.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-accessory-08-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/yellow-and-grey-scarf-product",
+            "download": "https://burst.shopifycdn.com/photos/yellow-and-grey-scarf-product.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Dây chuyền mặt giọt xanh ngọc",
+        "price": 199000,
+        "colors": [
+          "Xanh ngọc phối vàng nhạt"
+        ],
+        "description": "Mặt dây hình giọt nước màu xanh ngọc nằm trên sợi dây mảnh ánh vàng nhạt. Sắc xanh tập trung ở giữa ngực, nổi rõ trên nền áo sáng và trong khoảng hở của cổ vuông hoặc cổ chữ V.\n\nBạn có thể đeo riêng để làm nổi đường cong của mặt giọt, hoặc phối thêm một sợi dây ngắn hơn như trong ảnh. Sau khi tháo, cài khóa và cất từng sợi trong túi vải riêng để hạn chế rối.",
+        "review_notes": [
+          "Mặt xanh nhỏ và nhìn rõ khi mặc áo cổ rộng.",
+          "Mình tháo trước khi tắm để giữ bề mặt."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-accessory-09-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/stylish-summer-necklace",
+            "download": "https://burst.shopifycdn.com/photos/stylish-summer-necklace.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-accessory-09-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/stylish-summer-necklace",
+            "download": "https://burst.shopifycdn.com/photos/stylish-summer-necklace.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      },
+      {
+        "name": "Mũ vành be đai họa tiết",
+        "price": 329000,
+        "colors": [
+          "Be cát"
+        ],
+        "description": "Mũ màu be cát có vành rộng vừa, phần chóp tạo nếp và một dải đai họa tiết nâu bao quanh chân mũ. Đường đai sẫm tạo điểm nhấn rõ khi nhìn nghiêng trên nền vành sáng màu.\n\nKhi đi chơi ngoài trời, thử phối mũ với đầm hoa hoặc sơ mi khoác ngoài áo hai dây. Bạn có thể chọn túi nâu cùng tông với đai mũ. Khi cất, đặt vành trên mặt phẳng và tránh chồng đồ nặng lên chóp.",
+        "review_notes": [
+          "Vành lên dáng đẹp và đai họa tiết dễ nhận ra.",
+          "Mình để riêng mũ khi xếp vali để vành không bị gập."
+        ],
+        "images": [
+          {
+            "file": "tamie-demo-accessory-10-1.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/person-wearing-a-suede-hat-and-black-outfit",
+            "download": "https://burst.shopifycdn.com/photos/person-wearing-a-suede-hat-and-black-outfit.jpg?width=1100",
+            "view": "?nh b?a"
+          },
+          {
+            "file": "tamie-demo-accessory-10-2.webp",
+            "source": "https://www.shopify.com/stock-photos/photos/person-wearing-a-suede-hat-and-black-outfit",
+            "download": "https://burst.shopifycdn.com/photos/person-wearing-a-suede-hat-and-black-outfit.jpg?width=1100",
+            "view": "C?t c?n c?nh t? ?nh g?c"
+          }
+        ]
+      }
+    ]
+  }
+]

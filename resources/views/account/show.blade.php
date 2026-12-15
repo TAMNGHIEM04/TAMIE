@@ -1,9 +1,17 @@
 @extends('layouts.store')
 
 @section('title', 'Tài khoản | TAMIE')
+@section('main-class', 'account-main')
 
 @section('content')
     <h1 class="admin-orders-title mb-4">Tài khoản của tôi</h1>
+
+    @if ($user->role === 'customer')
+        <section class="panel account-orders-link mb-4" aria-labelledby="account-orders-heading">
+            <h2 id="account-orders-heading" class="h5 mb-0">Đơn hàng của tôi</h2>
+            <a class="btn btn-tamie" href="{{ route('orders.index') }}">Xem đơn hàng</a>
+        </section>
+    @endif
 
     <div class="row g-4">
         <div class="col-12 col-lg-6">

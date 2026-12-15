@@ -1,57 +1,48 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Đăng ký | TAMIE</title>
-    <link rel="stylesheet" href="{{ asset('css/tamie.css') }}">
-</head>
-<body>
-    <main>
-        <a href="/">Về trang chủ TAMIE</a>
-        <h1>Đăng ký tài khoản</h1>
+@extends('layouts.auth')
 
-        @if (session('success'))
-            <p role="status">{{ session('success') }}</p>
-        @endif
+@section('title', 'Đăng ký | TAMIE')
 
-        @if ($errors->any())
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        @endif
+@section('auth-content')
+    <a class="back-link auth-back" href="/">Về trang chủ TAMIE</a>
+    <h1>Đăng ký tài khoản</h1>
 
-        <form action="{{ route('register') }}" method="POST">
-            @csrf
+    @if (session('success'))
+        <p class="alert alert-success" role="status">{{ session('success') }}</p>
+    @endif
+    @if ($errors->any())
+        <ul class="alert alert-danger ps-5" role="alert">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    @endif
 
-            <p>
-                <label for="name">Họ tên</label>
-                <input id="name" name="name" value="{{ old('name') }}" required>
-            </p>
+    <form action="{{ route('register') }}" method="POST" class="auth-form">
+        @csrf
 
-            <p>
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email"
-                       value="{{ old('email') }}" required>
-            </p>
+        <div>
+            <label class="form-label" for="name">Họ tên</label>
+            <input class="form-control" id="name" name="name" value="{{ old('name') }}" required>
+        </div>
 
-            <p>
-                <label for="password">Mật khẩu</label>
-                <input type="password" id="password" name="password"
-                       minlength="8" autocomplete="new-password" required>
-            </p>
+        <div>
+            <label class="form-label" for="email">Email</label>
+            <input class="form-control" type="email" id="email" name="email"
+                   value="{{ old('email') }}" required>
+        </div>
 
-            <p>
-                <label for="password_confirmation">Nhập lại mật khẩu</label>
-                <input type="password" id="password_confirmation"
-                       name="password_confirmation"
-                       autocomplete="new-password" required>
-            </p>
+        <div>
+            <label class="form-label" for="password">Mật khẩu</label>
+            <input class="form-control" type="password" id="password" name="password"
+                   minlength="8" autocomplete="new-password" required>
+        </div>
 
-            <button type="submit">Đăng ký</button>
-        </form>
-    </main>
-</body>
-</html>
+        <div>
+            <label class="form-label" for="password_confirmation">Nhập lại mật khẩu</label>
+            <input class="form-control" type="password" id="password_confirmation"
+                   name="password_confirmation" autocomplete="new-password" required>
+        </div>
+
+        <button class="btn btn-tamie" type="submit">Đăng ký</button>
+    </form>
+@endsection

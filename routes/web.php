@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\Admin\ProductVariantController;
 use App\Http\Controllers\Admin\RevenueController;
+use App\Http\Controllers\Admin\StockReceiptController;
 use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\ChatController;
@@ -20,9 +21,7 @@ use App\Http\Controllers\ReviewController;
 use Illuminate\Support\Facades\Route;
 
 // Cửa hàng
-Route::get('/', function () {
-    return view('home');
-});
+Route::get('/', [ProductController::class, 'home']);
 
 Route::get('/products', [ProductController::class, 'index'])
     ->name('products.index');
@@ -140,6 +139,14 @@ Route::prefix('admin')
         Route::patch('/orders/{order}/verify-transfer', [AdminOrderController::class, 'verifyTransfer'])
             ->whereNumber('order')
             ->name('orders.verify-transfer');
+
+        Route::patch('/orders/{order}/reconcile-cancelled-transfer', [AdminOrderController::class, 'reconcileCancelledTransfer'])
+            ->whereNumber('order')
+            ->name('orders.reconcile-cancelled-transfer');
+
+        Route::patch('/orders/{order}/confirm-refund', [AdminOrderController::class, 'confirmRefund'])
+            ->whereNumber('order')
+            ->name('orders.confirm-refund');
     });
 
 // Quản trị danh mục, sản phẩm, ảnh, biến thể và các trang quản lý liên quan
@@ -169,6 +176,25 @@ Route::prefix('admin')
 
         Route::post('/products', [AdminProductController::class, 'store'])
             ->name('products.store');
+
+        Route::get('/stock-receipts', [StockReceiptController::class, 'index'])
+            ->name('stock-receipts.index');
+
+        Route::get('/stock-receipts/{receipt}', [StockReceiptController::class, 'show'])
+            ->whereNumber('receipt')
+            ->name('stock-receipts.show');
+
+        Route::get('/products/{product}/stock-receipts', [StockReceiptController::class, 'create'])
+            ->whereNumber('product')
+            ->name('products.stock-receipts.create');
+
+        Route::post('/products/{product}/stock-receipts', [StockReceiptController::class, 'preview'])
+            ->whereNumber('product')
+            ->name('products.stock-receipts.preview');
+
+        Route::post('/products/{product}/stock-receipts/confirm', [StockReceiptController::class, 'store'])
+            ->whereNumber('product')
+            ->name('products.stock-receipts.store');
 
         Route::get('/products/{product}/edit', [AdminProductController::class, 'edit'])
             ->whereNumber('product')

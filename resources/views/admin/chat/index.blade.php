@@ -3,24 +3,15 @@
 @section('title', 'Tin nhắn khách hàng | TAMIE')
 
 @section('content')
-    <a href="{{ route('admin.orders.index') }}" class="d-inline-block mb-3">
-        Quay lại quản trị đơn hàng
-    </a>
+    <h1 class="chat-page-title">Tin nhắn khách hàng</h1>
 
-    <h1 class="admin-orders-title">Tin nhắn khách hàng</h1>
+    <div class="admin-chat-layout">
+        @include('admin.chat.conversations')
 
-    <div class="list-group mb-4">
-        @forelse ($conversations as $conversation)
-            <a href="{{ route('admin.chat.show', ['conversation' => $conversation->id]) }}"
-               class="list-group-item list-group-item-action d-flex flex-wrap
-                      justify-content-between align-items-center gap-2">
-                <strong>{{ $conversation->customer_name }}</strong>
-                <span class="text-body-secondary">Mở cuộc trò chuyện</span>
-            </a>
-        @empty
-            <p class="alert alert-light border mb-0">Chưa có tin nhắn từ khách hàng.</p>
-        @endforelse
+        @if ($conversations->isNotEmpty())
+            <div class="card chat-placeholder d-none d-lg-flex">
+                <p class="mb-0">Chọn một cuộc trò chuyện để xem và trả lời.</p>
+            </div>
+        @endif
     </div>
-
-    {{ $conversations->links('pagination::bootstrap-5') }}
 @endsection

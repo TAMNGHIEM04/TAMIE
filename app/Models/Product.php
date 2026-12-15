@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
+    protected $hidden = ['purchase_price'];
+
     public function variants()
     {
         return $this->hasMany(ProductVariant::class);

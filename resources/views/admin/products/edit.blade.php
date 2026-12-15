@@ -46,7 +46,7 @@
                                            maxlength="255" required>
                                 </div>
 
-                                <div class="col-12 col-lg-6">
+                                <div class="col-12">
                                     <label for="product-category" class="form-label">Danh mục</label>
                                     <select id="product-category" name="category_id"
                                             class="form-select" required>
@@ -57,6 +57,24 @@
                                             </option>
                                         @endforeach
                                     </select>
+                                </div>
+
+                                <div class="col-12 col-lg-6">
+                                    <label for="product-purchase-price" class="form-label">Giá nhập</label>
+                                    <div class="input-group">
+                                        <input id="product-purchase-price" name="purchase_price" type="number"
+                                               class="form-control" min="1" max="4294967295" step="1"
+                                               value="{{ $purchasePriceLocked ? $product->purchase_price : old('purchase_price', $product->purchase_price) }}"
+                                               aria-describedby="purchase-price-help"
+                                               @readonly($purchasePriceLocked)
+                                               @required(! $purchasePriceLocked && $product->purchase_price !== null)>
+                                        <span class="input-group-text">VND</span>
+                                    </div>
+                                    <div id="purchase-price-help" class="form-text">
+                                        {{ $purchasePriceLocked
+                                            ? 'Giá nhập đã cố định vì sản phẩm đã có phiếu nhập hoặc đơn hàng.'
+                                            : 'Dùng chung cho mọi size và màu. Giá được cố định sau giao dịch đầu tiên.' }}
+                                    </div>
                                 </div>
 
                                 <div class="col-12 col-lg-6">

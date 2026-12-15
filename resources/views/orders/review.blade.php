@@ -1,6 +1,7 @@
 @extends('layouts.store')
 
 @section('title', 'Đánh giá đơn #' . $order->id . ' | TAMIE')
+@section('main-class', 'form-page')
 
 @section('content')
     <a href="{{ route('orders.show', ['order' => $order->id]) }}">

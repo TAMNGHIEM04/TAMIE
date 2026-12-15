@@ -4,13 +4,13 @@
 
 @section('content')
     <a href="{{ route('admin.products.index') }}">Quay lại quản trị sản phẩm</a>
-    <h1 class="admin-orders-title mt-3">Quản lý đánh giá</h1>
+    <h1 id="admin-reviews-title" class="admin-orders-title mt-3">Quản lý đánh giá</h1>
 
     @if (session('success'))
         <p class="alert alert-success" role="status">{{ session('success') }}</p>
     @endif
 
-    <div class="table-responsive">
+    <div class="table-responsive" tabindex="0" role="region" aria-labelledby="admin-reviews-title">
         <table class="table align-middle">
             <thead class="table-light">
                 <tr>

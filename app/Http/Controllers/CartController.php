@@ -14,7 +14,25 @@ class CartController extends Controller
 {
     public function index(Request $request)
     {
-        return view('cart.index', $this->cartSummary($request));
+        $summary = DB::transaction(function () use ($request) {
+            $summary = $this->cartSummary($request);
+
+            foreach ($summary['items'] as $item) {
+                $item->availableStock = ProductVariant::availableStock(
+                    $item->product_variant_id,
+                    $item->stock,
+                    lockReservations: false
+                );
+            }
+
+            return $summary;
+        });
+
+        $summary['activeReservation'] = $this
+            ->activeReservation($request->user()->id)
+            ->first();
+
+        return view('cart.index', $summary);
     }
 
     public function checkout(Request $request)
@@ -81,7 +99,7 @@ class CartController extends Controller
                     ->lockForUpdate()
                     ->first();
 
-                if ($variant === null || $item->quantity > $variant->stock - ProductVariant::reservedQuantity($variant->id)) {
+                if ($variant === null || $item->quantity > ProductVariant::availableStock($variant->id, $variant->stock)) {
                     throw ValidationException::withMessages([
                         'cart' => 'Một sản phẩm đã hết hoặc không đủ hàng. Hãy kiểm tra lại giỏ.',
                     ]);
@@ -215,6 +233,13 @@ class CartController extends Controller
 
     private function saveOrder(array $shipping, array $items, string $paymentMethod): int
     {
+        $unitCosts = DB::table('product_variants')
+            ->join('products', 'products.id', '=', 'product_variants.product_id')
+            ->whereIn('product_variants.id', array_column($items, 'product_variant_id'))
+            ->orderBy('products.id')
+            ->sharedLock()
+            ->pluck('products.purchase_price', 'product_variants.id');
+
         $orderId = DB::table('orders')->insertGetId([
             ...$shipping,
             'payment_method' => $paymentMethod,
@@ -226,7 +251,11 @@ class CartController extends Controller
 
         foreach ($items as $item) {
             unset($item['cart_item_id']);
-            DB::table('order_items')->insert(['order_id' => $orderId, ...$item]);
+            DB::table('order_items')->insert([
+                'order_id' => $orderId,
+                ...$item,
+                'unit_cost' => $unitCosts->get($item['product_variant_id']),
+            ]);
             DB::table('product_variants')->where('id', $item['product_variant_id'])
                 ->decrement('stock', $item['quantity'], ['updated_at' => now()]);
         }
@@ -281,10 +310,13 @@ class CartController extends Controller
             ->where('cart_items.user_id', $request->user()->id)
             ->select(
                 'cart_items.id',
+                'cart_items.product_variant_id',
                 'products.name',
                 'products.price',
+                'products.image',
                 'product_variants.size',
                 'product_variants.color',
+                'product_variants.stock',
                 'cart_items.quantity'
             )
             ->orderBy('cart_items.id')
@@ -327,7 +359,7 @@ class CartController extends Controller
 
             $quantity = ($cartItem->quantity ?? 0) + $data['quantity'];
 
-            if ($quantity > $variant->stock - ProductVariant::reservedQuantity($variant->id)) {
+            if ($quantity > ProductVariant::availableStock($variant->id, $variant->stock)) {
                 throw ValidationException::withMessages([
                     'quantity' => 'Tổng số lượng trong giỏ vượt quá tồn kho hiện tại.',
                 ]);
@@ -375,7 +407,7 @@ class CartController extends Controller
 
             abort_if($variant === null, 404);
 
-            if ($data['quantity'] > $variant->stock - ProductVariant::reservedQuantity($variant->id)) {
+            if ($data['quantity'] > ProductVariant::availableStock($variant->id, $variant->stock)) {
                 throw ValidationException::withMessages([
                     'quantity' => 'Số lượng vượt quá tồn kho hiện tại.',
                 ]);

@@ -1,85 +1,84 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Đặt hàng | TAMIE</title>
-    <link rel="stylesheet" href="{{ asset('css/tamie.css') }}">
-</head>
-<body>
-    <main>
-        <a href="{{ route('cart.index') }}">Quay lại giỏ hàng</a>
-        <h1>Đặt hàng</h1>
+@extends('layouts.store')
 
-        <h2>Sản phẩm trong đơn</h2>
+@section('title', 'Đặt hàng | TAMIE')
 
-        <ul>
-            @foreach ($items as $item)
-                <li>
-                    {{ $item->name }} · Size {{ $item->size }} · {{ $item->color }}
-                    · {{ $item->quantity }} chiếc
-                    · {{ number_format($item->price * $item->quantity, 0, ',', '.') }} đ
-                </li>
-            @endforeach
-        </ul>
+@section('content')
+    <a href="{{ route('cart.index') }}">Quay lại giỏ hàng</a>
+    <h1 class="mt-3">Đặt hàng</h1>
 
-        <p><strong>Tạm tính tiền hàng: {{ number_format($total, 0, ',', '.') }} đ</strong></p>
+    <div class="commerce-layout checkout-layout">
+        <aside class="panel summary-panel">
+            <h2 class="h5 mb-2">Sản phẩm trong đơn</h2>
 
-        <h2>Thông tin nhận hàng</h2>
-
-        @if ($errors->any())
-            <ul role="alert">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
+            <ul class="checkout-lines">
+                @foreach ($items as $item)
+                    <li>
+                        {{ $item->name }} · Size {{ $item->size }} · {{ $item->color }}
+                        · {{ $item->quantity }} chiếc
+                        · {{ number_format($item->price * $item->quantity, 0, ',', '.') }} đ
+                    </li>
                 @endforeach
             </ul>
-        @endif
 
-        <form action="{{ route('checkout.store') }}" method="POST">
-            @csrf
+            <p class="summary-total"><strong>Tạm tính tiền hàng: {{ number_format($total, 0, ',', '.') }} đ</strong></p>
+        </aside>
 
-            <p>
-                <label for="recipient_name">Tên người nhận</label>
-                <input id="recipient_name" name="recipient_name"
-                    value="{{ old('recipient_name', auth()->user()->name) }}"
-                    autocomplete="shipping name" required>
-            </p>
+        <section class="panel">
+            <h2 class="h5 mb-3">Thông tin nhận hàng</h2>
 
-            <p>
-                <label for="recipient_phone">Số điện thoại</label>
-                <input type="tel" id="recipient_phone" name="recipient_phone"
-                    value="{{ old('recipient_phone') }}"
-                    autocomplete="shipping tel" required>
-            </p>
+            @if ($errors->any())
+                <ul class="alert alert-danger ps-5" role="alert">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            @endif
 
-            <p>
-                <label for="shipping_address">Địa chỉ nhận hàng</label>
-                <textarea id="shipping_address" name="shipping_address"
-                        rows="3" autocomplete="shipping street-address"
-                        required>{{ old('shipping_address') }}</textarea>
-            </p>
+            <form action="{{ route('checkout.store') }}" method="POST">
+                @csrf
 
-            <fieldset>
-                <legend>Phương thức thanh toán</legend>
+                <div class="mb-3">
+                    <label class="form-label" for="recipient_name">Tên người nhận</label>
+                    <input class="form-control" id="recipient_name" name="recipient_name"
+                           value="{{ old('recipient_name', auth()->user()->name) }}"
+                           autocomplete="shipping name" required>
+                </div>
 
-                <label>
-                    <input type="radio" name="payment_method" value="cod" required
-                        @checked(old('payment_method', 'cod') === 'cod')>
-                    Thanh toán khi nhận hàng (COD)
-                </label>
+                <div class="mb-3">
+                    <label class="form-label" for="recipient_phone">Số điện thoại</label>
+                    <input class="form-control" type="tel" id="recipient_phone" name="recipient_phone"
+                           value="{{ old('recipient_phone') }}"
+                           autocomplete="shipping tel" required>
+                </div>
 
-                @if (is_file(public_path('images/qr.jpg')))
-                    <label>
-                        <input type="radio" name="payment_method" value="bank_transfer"
-                            @checked(old('payment_method') === 'bank_transfer')>
-                        Chuyển khoản qua QR
+                <div class="mb-3">
+                    <label class="form-label" for="shipping_address">Địa chỉ nhận hàng</label>
+                    <textarea class="form-control" id="shipping_address" name="shipping_address"
+                              rows="3" autocomplete="shipping street-address"
+                              required>{{ old('shipping_address') }}</textarea>
+                </div>
+
+                <fieldset class="checkout-options">
+                    <legend class="h5 mb-1">Phương thức thanh toán</legend>
+
+                    <label class="checkout-choice">
+                        <input class="form-check-input" type="radio" name="payment_method" value="cod" required
+                            @checked(old('payment_method', 'cod') === 'cod')>
+                        Thanh toán khi nhận hàng (COD)
                     </label>
 
-                @endif
-            </fieldset>
+                    @if (is_file(public_path('images/qr.jpg')))
+                        <label class="checkout-choice">
+                            <input class="form-check-input" type="radio" name="payment_method" value="bank_transfer"
+                                @checked(old('payment_method') === 'bank_transfer')>
+                            Chuyển khoản qua QR
+                        </label>
 
-            <button type="submit">Xác nhận đặt hàng</button>
-        </form>
-    </main>
-</body>
-</html>
+                    @endif
+                </fieldset>
+
+                <button class="btn btn-tamie checkout-submit" type="submit">Xác nhận đặt hàng</button>
+            </form>
+        </section>
+    </div>
+@endsection

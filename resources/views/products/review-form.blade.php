@@ -1,4 +1,4 @@
-<section class="card admin-order-card mt-4">
+<section class="card admin-order-card product-reviews">
     <div class="card-body">
         <h2 class="h5 mb-3">Đánh giá sản phẩm</h2>
 

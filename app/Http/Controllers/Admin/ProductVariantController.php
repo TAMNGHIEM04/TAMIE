@@ -15,10 +15,33 @@ class ProductVariantController extends Controller
 {
     public function index(Product $product)
     {
+        $variants = $product->variants()->orderBy('size')->orderBy('color')->get();
+
         return view('admin.products.variants.index', [
             'product' => $product,
-            'variants' => $product->variants()->orderBy('size')->orderBy('color')->get(),
+            'variants' => $variants,
+            'editLocks' => $this->editLocks($variants->modelKeys()),
         ]);
+    }
+
+    private function editLocks(array $variantIds): array
+    {
+        if ($variantIds === []) {
+            return [];
+        }
+
+        $reserved = ProductVariant::activeReservations()
+            ->whereIn('product_variant_id', $variantIds)
+            ->distinct()->pluck('product_variant_id')->all();
+
+        $ordered = DB::table('order_items')
+            ->join('orders', 'orders.id', '=', 'order_items.order_id')
+            ->whereIn('order_items.product_variant_id', $variantIds)
+            ->whereIn('orders.status', ['pending', 'confirmed', 'shipping'])
+            ->distinct()->pluck('order_items.product_variant_id')->all();
+
+        return array_fill_keys($reserved, 'Biến thể đang được giữ để thanh toán QR.')
+            + array_fill_keys($ordered, 'Biến thể thuộc đơn hàng chưa hoàn tất.');
     }
 
     public function store(Request $request, Product $product)
@@ -40,7 +63,7 @@ class ProductVariantController extends Controller
 
         return redirect()
             ->route('admin.products.variants.index', ['product' => $product->id])
-            ->with('success', 'Đã cập nhật biến thể và tồn kho.');
+            ->with('success', 'Đã cập nhật biến thể.');
     }
     public function destroy(Product $product, int $variant)
     {
@@ -57,6 +80,18 @@ class ProductVariantController extends Controller
             if ($hasOrders) {
                 throw ValidationException::withMessages([
                     'variant' => 'Biến thể này đã xuất hiện trong đơn hàng nên không thể xóa.',
+                ]);
+            }
+
+            if (DB::table('stock_receipt_items')->where('product_variant_id', $variantData->id)->exists()) {
+                throw ValidationException::withMessages([
+                    'variant' => 'Biến thể đã xuất hiện trong phiếu nhập nên không thể xóa.',
+                ]);
+            }
+
+            if ($variantData->stock > 0) {
+                throw ValidationException::withMessages([
+                    'variant' => 'Biến thể vẫn còn tồn kho nên không thể xóa.',
                 ]);
             }
 
@@ -90,34 +125,35 @@ class ProductVariantController extends Controller
         $data = $request->validate([
             'size' => ['required', 'string', 'max:20'],
             'color' => ['required', 'string', 'max:50', $uniqueColorForSize],
-            'stock' => ['required', 'integer', 'min:0', 'max:4294967295'],
+            'stock' => ['missing'],
         ], [
             'size.required' => 'Hãy nhập size.',
             'size.max' => 'Size tối đa 20 ký tự.',
             'color.required' => 'Hãy nhập màu.',
             'color.max' => 'Tên màu tối đa 50 ký tự.',
             'color.unique' => 'Sản phẩm đã có tổ hợp size và màu này.',
-            'stock.required' => 'Hãy nhập số lượng tồn.',
-            'stock.integer' => 'Số lượng tồn phải là số nguyên.',
-            'stock.min' => 'Số lượng tồn không được âm.',
-            'stock.max' => 'Số lượng tồn vượt quá giới hạn lưu trữ.',
+            'stock.missing' => 'Tồn kho được cập nhật qua phiếu nhập và đơn hàng.',
         ]);
 
         try {
             DB::transaction(function () use ($product, $variant, $data) {
                 if ($variant->exists) {
                     $variant = $product->variants()->whereKey($variant->id)->lockForUpdate()->firstOrFail();
+                    if ($variant->size === $data['size'] && $variant->color === $data['color']) {
+                        return;
+                    }
 
-                    if ($data['stock'] < ProductVariant::reservedQuantity($variant->id)) {
+                    // Checkout locks the same variant before reserving stock or creating an order.
+                    $reason = $this->editLocks([$variant->id])[$variant->id] ?? null;
+                    if ($reason !== null) {
                         throw ValidationException::withMessages([
-                            'stock' => 'Tồn kho phải đủ cho số lượng đang được giữ để chuyển khoản.',
+                            'variant' => $reason.' Chưa thể thay đổi size hoặc màu.',
                         ]);
                     }
                 }
 
                 $variant->size = $data['size'];
                 $variant->color = $data['color'];
-                $variant->stock = $data['stock'];
                 $product->variants()->save($variant);
             }, 5);
         } catch (QueryException $exception) {

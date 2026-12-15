@@ -11,7 +11,7 @@ class ReviewController extends Controller
 {
     public function index()
     {
-        $reviews = DB::table('reviews')
+        $reviews = Review::query()
             ->join('products', 'products.id', '=', 'reviews.product_id')
             ->join('users', 'users.id', '=', 'reviews.user_id')
             ->select(

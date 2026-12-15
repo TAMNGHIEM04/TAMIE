@@ -3,7 +3,7 @@
 @section('title', 'Quản trị danh mục | TAMIE')
 
 @section('content')
-    <h1 class="admin-orders-title">Quản trị danh mục</h1>
+    <h1 id="admin-categories-title" class="admin-orders-title">Quản trị danh mục</h1>
 
     @if (session('success'))
         <p class="alert alert-success" role="status">{{ session('success') }}</p>
@@ -23,22 +23,24 @@
         </div>
     @endif
 
-    <form action="{{ route('admin.categories.store') }}" method="POST"
-          class="row g-3 align-items-end mb-4">
-        @csrf
+    <div class="filter-panel mb-4">
+        <form action="{{ route('admin.categories.store') }}" method="POST"
+              class="row g-3 align-items-end">
+            @csrf
 
-        <div class="col-12 col-md-6">
-            <label for="category-name" class="form-label">Tên danh mục mới</label>
-            <input id="category-name" name="name" class="form-control"
-                   maxlength="255" required>
-        </div>
+            <div class="col-12 col-md-6">
+                <label for="category-name" class="form-label">Tên danh mục mới</label>
+                <input id="category-name" name="name" class="form-control"
+                       maxlength="255" required>
+            </div>
 
-        <div class="col-12 col-md-auto">
-            <button type="submit" class="btn btn-tamie">Thêm danh mục</button>
-        </div>
-    </form>
+            <div class="col-12 col-md-auto">
+                <button type="submit" class="btn btn-tamie">Thêm danh mục</button>
+            </div>
+        </form>
+    </div>
 
-    <div class="table-responsive">
+    <div class="table-responsive" tabindex="0" role="region" aria-labelledby="admin-categories-title">
         <table class="table align-middle">
             <thead class="table-light">
                 <tr>

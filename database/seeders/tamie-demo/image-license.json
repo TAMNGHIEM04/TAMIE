@@ -1,0 +1,20 @@
+{
+  "library": "Burst by Shopify",
+  "license_reference": "https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved",
+  "terms": "https://www.shopify.com/stock-photos/legal/terms",
+  "usage_reference": "https://help.shopify.com/en/manual/online-store/images/burst",
+  "source_manifest": "catalog.json",
+  "source_fields": {
+    "source": "Trang ảnh gốc tại Burst. Tên tác giả và giấy phép của ảnh được công bố trên trang này.",
+    "download": "Địa chỉ tải ảnh gốc từ CDN của Burst.",
+    "file": "Tệp WebP dùng trên TAMIE, nằm trong public/images.",
+    "view": "Ảnh bìa, ảnh bổ sung hoặc ảnh cắt cận cảnh từ cùng ảnh gốc."
+  },
+  "usage_for_tamie": "Ảnh minh họa cho sản phẩm giả lập, phục vụ kiểm thử, báo cáo và bảo vệ đồ án. Tệp được đóng khung theo tỷ lệ 4:5 và chuyển sang WebP. Một số bộ ảnh có một góc chụp và một ảnh cắt cận cảnh.",
+  "license_summary": [
+    "Burst cho phép dùng và chỉnh ảnh miễn phí trong dự án thương mại và phi thương mại theo điều khoản của thư viện.",
+    "Bộ demo áp dụng các điều kiện của Burst Some Rights Reserved khi phân phối ảnh. Không bán riêng các tệp ảnh, tập hợp lại thành dịch vụ ảnh cạnh tranh, hoặc tự nhận mình là tác giả.",
+    "Burst khuyến khích ghi công. Khi cần ghi công trên báo cáo, dùng tên tác giả hiển thị trên trang gốc và dẫn về ảnh trên Burst.",
+    "Ảnh minh họa không hàm ý tác giả, người mẫu, nhãn hiệu xuất hiện trong ảnh hoặc Shopify tài trợ hay xác nhận cửa hàng giả lập."
+  ]
+}

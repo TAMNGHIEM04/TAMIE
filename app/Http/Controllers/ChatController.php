@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -17,6 +18,7 @@ class ChatController extends Controller
 
         return view('chat.show', [
             'title' => 'Chat với TAMIE',
+            'participantName' => 'TAMIE',
             'messages' => $conversation ? $this->messages($conversation->id) : collect(),
             'sendUrl' => route('chat.store'),
             'backUrl' => route('orders.index'),
@@ -54,17 +56,7 @@ class ChatController extends Controller
 
     public function adminIndex()
     {
-        $conversations = DB::table('conversations')
-            ->join('users', 'users.id', '=', 'conversations.customer_id')
-            ->select(
-                'conversations.id',
-                'conversations.updated_at',
-                'users.name as customer_name'
-            )
-            ->orderByDesc('conversations.updated_at')
-            ->paginate(15);
-
-        return view('admin.chat.index', ['conversations' => $conversations]);
+        return view('admin.chat.index', ['conversations' => $this->adminConversations()]);
     }
 
     public function adminShow(int $conversation)
@@ -77,11 +69,18 @@ class ChatController extends Controller
 
         abort_if($thread === null, 404);
 
+        $conversations = $this->adminConversations();
+
         return view('chat.show', [
             'title' => 'Tin nhắn với ' . $thread->customer_name,
+            'participantName' => $thread->customer_name,
+            'conversations' => $conversations,
+            'activeConversationId' => $thread->id,
             'messages' => $this->messages($thread->id),
             'sendUrl' => route('admin.chat.store', ['conversation' => $thread->id]),
-            'backUrl' => route('admin.chat.index'),
+            'backUrl' => $conversations->currentPage() > 1
+                ? $conversations->url($conversations->currentPage())
+                : route('admin.chat.index'),
             'backLabel' => 'Danh sách cuộc trò chuyện',
         ]);
     }
@@ -120,6 +119,26 @@ class ChatController extends Controller
         ]);
 
         return $data['body'];
+    }
+
+    private function adminConversations(): LengthAwarePaginator
+    {
+        $lastMessage = DB::table('messages')
+            ->whereColumn('messages.conversation_id', 'conversations.id')
+            ->orderByDesc('messages.id')
+            ->limit(1);
+
+        return DB::table('conversations')
+            ->join('users', 'users.id', '=', 'conversations.customer_id')
+            ->select('conversations.id', 'users.name as customer_name')
+            ->addSelect([
+                'last_message_body' => (clone $lastMessage)->select('body'),
+                'last_message_at' => (clone $lastMessage)->select('created_at'),
+            ])
+            ->orderByDesc('conversations.updated_at')
+            ->orderByDesc('conversations.id')
+            ->paginate(15)
+            ->withPath(route('admin.chat.index'));
     }
 
     private function messages(int $conversationId)

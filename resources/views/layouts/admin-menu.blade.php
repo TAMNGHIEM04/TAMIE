@@ -1,19 +1,30 @@
 @if (auth()->user()?->role === 'admin')
-    <div class="dropdown">
-        <button class="btn btn-outline-dark btn-sm dropdown-toggle"
+    <nav class="{{ ($sidebar ?? false) ? 'admin-navigation' : 'dropdown' }}" aria-label="Quản trị">
+        <button class="{{ ($sidebar ?? false) ? 'admin-toggle' : 'btn btn-outline-dark btn-sm dropdown-toggle' }}"
                 type="button"
                 id="tamie-admin-menu"
-                data-bs-toggle="dropdown"
-                aria-expanded="false">
+                @if ($sidebar ?? false)
+                    data-bs-toggle="collapse" data-bs-target="#tamie-admin-links"
+                    aria-controls="tamie-admin-links" aria-expanded="true"
+                @else
+                    data-bs-toggle="dropdown" aria-expanded="false"
+                @endif>
             Quản trị
         </button>
 
-        <ul class="dropdown-menu dropdown-menu-end shadow-sm"
+        <ul id="tamie-admin-links"
+            class="{{ ($sidebar ?? false) ? 'admin-links collapse show' : 'dropdown-menu dropdown-menu-end' }}"
             aria-labelledby="tamie-admin-menu">
             <li>
                 <a href="{{ route('admin.products.index') }}"
                    class="dropdown-item @if (request()->routeIs('admin.products.*')) active @endif">
                     Sản phẩm
+                </a>
+            </li>
+            <li>
+                <a href="{{ route('admin.stock-receipts.index') }}"
+                   class="dropdown-item @if (request()->routeIs('admin.stock-receipts.*')) active @endif">
+                    Lịch sử nhập hàng
                 </a>
             </li>
             <li>
@@ -37,7 +48,7 @@
             <li>
                 <a href="{{ route('admin.revenue.index') }}"
                    class="dropdown-item @if (request()->routeIs('admin.revenue.*')) active @endif">
-                    Doanh thu
+                    Thống kê doanh thu
                 </a>
             </li>
             <li><hr class="dropdown-divider"></li>
@@ -54,5 +65,5 @@
                 </a>
             </li>
         </ul>
-    </div>
+    </nav>
 @endif

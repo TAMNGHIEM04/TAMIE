@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Review;
-use Illuminate\Database\QueryException;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -16,26 +16,21 @@ class ReviewController extends Controller
     public function create(Request $request, int $order)
     {
         $orderData = $this->completedOrder($request, $order);
+        $products = Review::reviewableProductsForOrder($order)->get();
 
-        if (Review::alreadySubmittedForOrder($order)) {
-            return redirect()->route('orders.show', ['order' => $order])
-                ->with('success', 'Bạn đã đánh giá đơn hàng này.');
+        if ($products->isEmpty()) {
+            return redirect()->route('orders.show', ['order' => $order]);
         }
 
         return view('orders.review', [
             'order' => $orderData,
-            'products' => $this->productsInOrder($order)->get(),
+            'products' => $products,
         ]);
     }
 
     public function store(Request $request, int $order)
     {
         $orderData = $this->completedOrder($request, $order);
-
-        if (Review::alreadySubmittedForOrder($order)) {
-            return redirect()->route('orders.show', ['order' => $order])
-                ->with('success', 'Bạn đã đánh giá đơn hàng này.');
-        }
 
         $data = $request->validate([
             'product_id' => ['required', 'integer'],
@@ -51,13 +46,13 @@ class ReviewController extends Controller
             'videos.*.mimes' => 'Video phải là MP4 hoặc WebM.',
         ]);
 
-        $belongsToOrder = $this->productsInOrder($order)
+        $canReviewProduct = Review::reviewableProductsForOrder($order)
             ->where('products.id', $data['product_id'])
             ->exists();
 
-        if (! $belongsToOrder) {
+        if (! $canReviewProduct) {
             throw ValidationException::withMessages([
-                'product_id' => 'Sản phẩm này không thuộc đơn hàng.',
+                'product_id' => 'Sản phẩm này không thuộc đơn hàng hoặc đã được đánh giá.',
             ]);
         }
 
@@ -94,11 +89,14 @@ class ReviewController extends Controller
         } catch (Throwable $exception) {
             Storage::disk('public')->delete(array_column($media, 'path'));
 
-            if ($exception instanceof QueryException
-                && (int) ($exception->errorInfo[1] ?? 0) === 1062
-                && str_contains($exception->getMessage(), 'reviews_order_unique')) {
-                return redirect()->route('orders.show', ['order' => $order])
-                    ->with('success', 'Bạn đã đánh giá đơn hàng này.');
+            if ($exception instanceof UniqueConstraintViolationException
+                && Review::withTrashed()
+                    ->where('order_id', $order)
+                    ->where('product_id', $data['product_id'])
+                    ->exists()) {
+                throw ValidationException::withMessages([
+                    'product_id' => 'Sản phẩm này đã được đánh giá trong đơn hàng.',
+                ]);
             }
 
             report($exception);
@@ -127,15 +125,5 @@ class ReviewController extends Controller
         abort_unless($orderData->status === 'completed', 403, 'Đơn hàng chưa hoàn thành.');
 
         return $orderData;
-    }
-
-    private function productsInOrder(int $order)
-    {
-        return DB::table('order_items')
-            ->join('product_variants', 'product_variants.id', '=', 'order_items.product_variant_id')
-            ->join('products', 'products.id', '=', 'product_variants.product_id')
-            ->where('order_items.order_id', $order)
-            ->select('products.id', 'products.name')
-            ->distinct();
     }
 }
