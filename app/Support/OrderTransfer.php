@@ -17,8 +17,7 @@ class OrderTransfer
             if ($order->refunded_at !== null) {
                 return 'refunded';
             }
-            if ($order->transfer_verified_at !== null
-                || ($order->transfer_reported_at !== null && $order->transfer_checked_at === null)) {
+            if ($order->transfer_verified_at !== null) {
                 return 'pending_refund';
             }
         }
@@ -40,9 +39,7 @@ class OrderTransfer
     {
         $query->where('payment_method', 'bank_transfer')
             ->whereNull('refunded_at')
-            ->where(fn (Builder $payment) => $payment->whereNotNull('transfer_verified_at')
-                ->orWhere(fn (Builder $unchecked) => $unchecked->whereNotNull('transfer_reported_at')
-                    ->whereNull('transfer_checked_at')));
+            ->whereNotNull('transfer_verified_at');
     }
 
     public static function cancelledStatus(object $order): ?string

@@ -59,7 +59,7 @@
                         <strong>{{ number_format($order->total_amount, 0, ',', '.') }}&nbsp;đ</strong>
                         <span class="small text-body-secondary">{{ $order->payment_method === 'cod' ? 'Thanh toán khi nhận hàng' : 'Chuyển khoản QR' }}</span>
                         @if ($transferStatus && ! in_array($transferStatus, \App\Support\OrderTransfer::REFUND_STATUS_LABELS, true))
-                            <span class="small customer-order-transfer">{{ $transferStatus === 'Cần đối soát' ? 'Đang đối soát chuyển khoản' : $transferStatus }}</span>
+                            <span class="small customer-order-transfer">{{ $transferStatus }}</span>
                         @elseif ($order->payment_method === 'bank_transfer' && $order->status !== 'cancelled'
                             && $order->transfer_reported_at && ! $order->transfer_verified_at)
                             <span class="small customer-order-transfer">Chờ xác nhận chuyển khoản</span>
@@ -80,7 +80,7 @@
     @if ($orders->hasPages() && $orders->isNotEmpty())
         <div class="customer-orders-pagination">
             <p class="small text-body-secondary mb-0">{{ $orders->firstItem() }}–{{ $orders->lastItem() }} / {{ $orders->total() }} đơn hàng</p>
-            {{ $orders->onEachSide(1)->links('pagination::bootstrap-5') }}
+            {{ $orders->onEachSide(1)->links('components.pagination') }}
         </div>
     @endif
 @endsection

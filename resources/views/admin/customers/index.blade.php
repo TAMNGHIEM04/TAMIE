@@ -55,5 +55,5 @@
         </table>
     </div>
 
-    {{ $customers->links('pagination::bootstrap-5') }}
+    {{ $customers->onEachSide(1)->links('components.pagination') }}
 @endsection

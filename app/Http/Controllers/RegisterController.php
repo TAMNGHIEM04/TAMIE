@@ -14,6 +14,18 @@ class RegisterController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ], [
+            'name.required' => 'Hãy nhập họ tên.',
+            'name.string' => 'Họ tên phải là văn bản.',
+            'name.max' => 'Họ tên tối đa 255 ký tự.',
+            'email.required' => 'Hãy nhập email.',
+            'email.email' => 'Email chưa đúng định dạng.',
+            'email.max' => 'Email tối đa 255 ký tự.',
+            'email.unique' => 'Email này đã được sử dụng.',
+            'password.required' => 'Hãy nhập mật khẩu.',
+            'password.string' => 'Mật khẩu phải là văn bản.',
+            'password.min' => 'Mật khẩu phải có ít nhất 8 ký tự.',
+            'password.confirmed' => 'Mật khẩu xác nhận không khớp.',
         ]);
 
         User::create([

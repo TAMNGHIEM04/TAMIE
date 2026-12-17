@@ -24,6 +24,7 @@
         <p class="alert alert-success">Cửa hàng đã xác nhận hoàn tiền.</p>
     @elseif (in_array($transferStatus, ['Cần đối soát', 'Chưa nhận tiền'], true))
         <p class="alert alert-warning">
+            <strong>{{ $transferStatus }}.</strong>
             {{ $transferStatus === 'Chưa nhận tiền' ? 'Cửa hàng chưa ghi nhận khoản chuyển.' : 'Cửa hàng đang đối soát khoản chuyển.' }}
             Nếu bạn đã chuyển khoản, hãy
             <a href="{{ route('chat.show') }}">liên hệ TAMIE</a>

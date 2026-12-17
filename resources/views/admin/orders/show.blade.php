@@ -42,7 +42,9 @@
                     </p>
                     @if ($order->payment_method === 'bank_transfer')
                         <p class="mb-1">Nội dung chuyển khoản: TAMIE {{ $order->transfer_reservation_id ? 'G'.$order->transfer_reservation_id : 'KH'.$order->user_id }}</p>
-                        <p class="mb-1">Khách báo chuyển lúc: {{ $order->transfer_reported_at ?? 'Chưa báo' }}</p>
+                        <p class="mb-1">Khách báo chuyển lúc: {{ $order->transfer_reported_at
+                            ? \Illuminate\Support\Carbon::parse($order->transfer_reported_at)->setTimezone('Asia/Ho_Chi_Minh')->format('d/m/Y H:i')
+                            : 'Chưa báo' }}</p>
                         <p class="mb-1">
                             Đối soát: {{ $order->transfer_verified_at ? 'Đã nhận tiền' : ($transferStatus ?? 'Chưa xác nhận') }}
                         </p>

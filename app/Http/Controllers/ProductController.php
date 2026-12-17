@@ -79,6 +79,8 @@ class ProductController extends Controller
 
     public function show(Product $product)
     {
+        $product->load('variants');
+
         $reviews = Review::query()
             ->join('users', 'users.id', '=', 'reviews.user_id')
             ->where('reviews.product_id', $product->id)
@@ -94,6 +96,7 @@ class ProductController extends Controller
 
         return view('products.show', [
             'product' => $product,
+            'hasStock' => $product->variants->contains(fn ($variant) => $variant->stock > 0),
             'reviews' => $reviews,
             'reviewMedia' => $reviewMedia,
         ]);

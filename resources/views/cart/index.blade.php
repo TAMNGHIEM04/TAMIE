@@ -68,7 +68,7 @@
                             </div>
                         </div>
 
-                        @if ($item->quantity > $item->availableStock)
+                        @if ($activeReservation === null && $item->quantity > $item->availableStock)
                             <p class="alert alert-warning" role="alert">
                                 Số lượng trong giỏ vượt tồn khả dụng. Hiện còn {{ $item->availableStock }} chiếc.
                                 Bạn có thể cập nhật số lượng hoặc xóa sản phẩm khỏi giỏ.

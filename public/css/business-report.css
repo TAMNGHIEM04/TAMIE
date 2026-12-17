@@ -6,14 +6,14 @@
 
 .business-metrics > div,
 .business-chart {
-    background: #fff;
-    border: 1px solid #e2ddda;
-    border-radius: .65rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
     padding: 1rem;
 }
 
 .business-metrics dt {
-    color: #554d4b;
+    color: var(--muted);
     font-size: .9rem;
 }
 
@@ -27,7 +27,7 @@
 .business-metrics small {
     display: block;
     margin-top: .2rem;
-    color: #554d4b;
+    color: var(--muted);
 }
 
 .business-chart-legend {
@@ -67,7 +67,7 @@
     position: relative;
     flex: 0 0 auto;
     height: 9rem;
-    color: #554d4b;
+    color: var(--muted);
     font-size: .72rem;
     white-space: nowrap;
 }
@@ -94,7 +94,7 @@
 .business-chart-period small {
     display: block;
     margin-top: .35rem;
-    color: #554d4b;
+    color: var(--muted);
 }
 
 .business-chart-plot {
@@ -108,7 +108,7 @@
     position: absolute;
     top: var(--zero);
     inset-inline: 0;
-    border-top: 1px solid #b9b1ad;
+    border-top: 1px solid var(--field-border);
     content: "";
 }
 
@@ -127,8 +127,9 @@
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
 }
-.business-report-heading {
-    font-family: var(--font-body);
+.business-cash-toggle {
+    font-family: var(--font-display);
+    cursor: pointer;
 }
 
 

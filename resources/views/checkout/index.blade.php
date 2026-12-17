@@ -26,9 +26,10 @@
         <section class="panel">
             <h2 class="h5 mb-3">Thông tin nhận hàng</h2>
 
-            @if ($errors->any())
+            @php($checkoutErrors = collect($errors->getMessages())->except('recipient_phone')->flatten())
+            @if ($checkoutErrors->isNotEmpty())
                 <ul class="alert alert-danger ps-5" role="alert">
-                    @foreach ($errors->all() as $error)
+                    @foreach ($checkoutErrors as $error)
                         <li>{{ $error }}</li>
                     @endforeach
                 </ul>
@@ -46,9 +47,14 @@
 
                 <div class="mb-3">
                     <label class="form-label" for="recipient_phone">Số điện thoại</label>
-                    <input class="form-control" type="tel" id="recipient_phone" name="recipient_phone"
-                           value="{{ old('recipient_phone') }}"
-                           autocomplete="shipping tel" required>
+                    <input @class(['form-control', 'is-invalid' => $errors->has('recipient_phone')])
+                           type="tel" id="recipient_phone" name="recipient_phone"
+                           value="{{ is_string(old('recipient_phone')) ? old('recipient_phone') : '' }}"
+                           placeholder="0987654321" autocomplete="shipping tel" maxlength="13" required
+                           @error('recipient_phone') aria-invalid="true" aria-describedby="recipient-phone-error" @enderror>
+                    @error('recipient_phone')
+                        <p id="recipient-phone-error" class="invalid-feedback mb-0" role="alert">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <div class="mb-3">

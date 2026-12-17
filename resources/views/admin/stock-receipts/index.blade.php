@@ -37,5 +37,12 @@
         </table>
     </div>
 
-    {{ $receipts->links() }}
+    @if ($receipts->hasPages() && $receipts->isNotEmpty())
+        <div class="admin-orders-pagination">
+            <p class="small text-body-secondary mb-0">
+                {{ $receipts->firstItem() }}–{{ $receipts->lastItem() }} / {{ $receipts->total() }} phiếu nhập
+            </p>
+            {{ $receipts->onEachSide(1)->links('components.pagination') }}
+        </div>
+    @endif
 @endsection

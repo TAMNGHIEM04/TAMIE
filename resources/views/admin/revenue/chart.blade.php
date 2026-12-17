@@ -17,7 +17,7 @@
 @endphp
 
 <section class="business-chart" aria-labelledby="{{ $chartId }}-title">
-    <h2 id="{{ $chartId }}-title" class="h6 mb-3 business-report-heading">{{ $chartTitle }}</h2>
+    <h2 id="{{ $chartId }}-title" class="h5 mb-3">{{ $chartTitle }}</h2>
     <ul class="business-chart-legend">
         @foreach ($series as [$label, $color])
             <li><span class="business-color-{{ $color }}" aria-hidden="true"></span>{{ $label }}</li>

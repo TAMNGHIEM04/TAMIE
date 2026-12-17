@@ -1,5 +1,5 @@
 <details class="card p-3">
-    <summary class="fw-semibold">Chi tiết thu chi</summary>
+    <summary class="business-cash-toggle h5 mb-0">Chi tiết thu chi</summary>
 
     <p class="text-body-secondary small mt-3 mb-3">
         COD ghi thu khi đơn hoàn thành, QR ghi thu khi xác nhận nhận tiền. Tiền chi ghi vào ngày nhập hàng hoặc ngày xác nhận hoàn tiền.

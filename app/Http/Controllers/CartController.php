@@ -57,9 +57,13 @@ class CartController extends Controller
     {
         $data = $request->validate([
             'recipient_name' => ['required', 'string', 'max:255'],
-            'recipient_phone' => ['required', 'string', 'max:25'],
+            'recipient_phone' => ['bail', 'required', 'string', 'regex:/\A(?:0|\+84)[1-9][0-9]{8,9}\z/'],
             'shipping_address' => ['required', 'string', 'max:1000'],
             'payment_method' => ['required', 'in:cod,bank_transfer'],
+        ], [
+            'recipient_phone.required' => 'Hãy nhập số điện thoại người nhận.',
+            'recipient_phone.string' => 'Số điện thoại người nhận không hợp lệ.',
+            'recipient_phone.regex' => 'Hãy nhập số điện thoại Việt Nam đúng định dạng, ví dụ 0987654321 hoặc +84987654321.',
         ]);
 
         $usesTransfer = $data['payment_method'] === 'bank_transfer';
@@ -297,7 +301,7 @@ class CartController extends Controller
 
         if ($this->activeReservation($userId)->lockForUpdate()->first() !== null) {
             throw ValidationException::withMessages([
-                'cart' => 'Bạn đang giữ hàng để chuyển khoản. Hãy mở trang đặt hàng để tiếp tục hoặc hủy giữ hàng trước khi sửa giỏ.',
+                'cart' => 'Bạn đang giữ hàng để chuyển khoản. Hãy vào giỏ hàng để tiếp tục thanh toán hoặc hủy giữ hàng trước khi thay đổi giỏ.',
             ]);
         }
     }

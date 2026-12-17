@@ -151,7 +151,7 @@
                 <p class="small text-body-secondary mb-0">
                     {{ $orders->firstItem() }}–{{ $orders->lastItem() }} / {{ $orders->total() }} đơn hàng
                 </p>
-                {{ $orders->onEachSide(1)->links('pagination::bootstrap-5') }}
+                {{ $orders->onEachSide(1)->links('components.pagination') }}
             </div>
         @endif
     </div>

@@ -19,7 +19,8 @@
     @if ($expiresAt->isFuture())
         <div id="transfer-active" class="panel transfer-grid">
             <div class="transfer-qr">
-                <img src="{{ asset('images/qr.jpg') }}" alt="Mã QR chuyển khoản của TAMIE" width="220">
+                <img src="{{ asset('images/qr.jpg') }}" alt="Mã QR minh họa" width="220">
+                <p class="small text-body-secondary mt-2 mb-0">Mã QR minh họa</p>
             </div>
             <div>
                 <p class="transfer-amount">Số tiền cần chuyển: <strong>{{ number_format($hold->total_amount, 0, ',', '.') }} đ</strong></p>

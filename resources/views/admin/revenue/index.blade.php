@@ -14,7 +14,7 @@
             ->format($group === 'month' ? 'm/Y' : 'd/m/Y');
     @endphp
 
-    <h1 id="admin-revenue-title" class="admin-orders-title business-report-heading">Thống kê doanh thu</h1>
+    <h1 id="admin-revenue-title" class="admin-orders-title">Thống kê doanh thu</h1>
 
     @if ($errors->any())
         <ul class="alert alert-danger list-unstyled" role="alert">
@@ -52,7 +52,7 @@
     @endif
 
     <section class="mb-4" aria-labelledby="business-summary-title">
-        <h2 id="business-summary-title" class="h5 mb-3 business-report-heading">Kết quả bán hàng</h2>
+        <h2 id="business-summary-title" class="h5 mb-3">Kết quả bán hàng</h2>
         <dl class="business-metrics mb-3">
             <div>
                 <dt>Doanh thu</dt>
@@ -94,7 +94,7 @@
         </div>
 
         <section class="mb-4" aria-labelledby="business-table-title">
-            <h2 id="business-table-title" class="h5 mb-2 business-report-heading">Số liệu theo {{ $group === 'month' ? 'tháng' : 'ngày' }}</h2>
+            <h2 id="business-table-title" class="h5 mb-2">Số liệu theo {{ $group === 'month' ? 'tháng' : 'ngày' }}</h2>
             <p class="text-body-secondary small">
                 Tính theo ngày hoàn thành đơn, giờ Việt Nam. Lợi nhuận gộp bằng doanh thu trừ giá vốn hàng bán.
             </p>
