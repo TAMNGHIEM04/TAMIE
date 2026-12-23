@@ -2,6 +2,7 @@
 
 namespace App\Queries;
 
+use Brick\Math\BigDecimal;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -15,11 +16,44 @@ class OrderItems
             ->select('order_items.product_name', 'order_items.size', 'order_items.color',
                 'order_items.unit_price', 'order_items.quantity', 'products.image');
 
-        if ($includeCost) {
-            $items->addSelect('order_items.unit_cost', 'order_items.is_demo_cost');
+        if (! $includeCost) {
+            return $items->get();
         }
 
-        return $items->get();
+        $items = $items->addSelect('order_items.id', 'order_items.unit_cost', 'order_items.is_demo_cost')->get();
+        if ($items->isEmpty()) {
+            return $items;
+        }
+
+        $allocations = DB::table('order_item_allocations as allocation')
+            ->join('inventory_lots as lot', 'lot.id', '=', 'allocation.inventory_lot_id')
+            ->leftJoin('stock_receipt_items as receipt_item', 'receipt_item.id', '=', 'lot.stock_receipt_item_id')
+            ->whereIn('allocation.order_item_id', $items->pluck('id'))
+            ->orderBy('allocation.id')
+            ->get(['allocation.order_item_id', 'allocation.quantity', 'allocation.unit_cost', 'lot.id as lot_id',
+                'lot.source', 'receipt_item.stock_receipt_id'])
+            ->groupBy('order_item_id');
+
+        foreach ($items as $item) {
+            $item->lot_allocations = $allocations->get($item->id, collect());
+            $total = BigDecimal::zero();
+            $hasCompleteCost = $item->lot_allocations->isNotEmpty();
+
+            foreach ($item->lot_allocations as $allocation) {
+                if ($allocation->unit_cost === null) {
+                    $hasCompleteCost = false;
+                    $allocation->line_cost = null;
+                    continue;
+                }
+
+                $allocation->line_cost = BigDecimal::of($allocation->unit_cost)->multipliedBy($allocation->quantity);
+                $total = $total->plus($allocation->line_cost);
+            }
+
+            $item->lot_total_cost = $hasCompleteCost ? $total : null;
+        }
+
+        return $items;
     }
 
     public static function previewsForOrders(Collection $orderIds, int $limit = 2): Collection

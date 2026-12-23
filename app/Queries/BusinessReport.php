@@ -23,12 +23,19 @@ class BusinessReport
 
         return DB::transaction(function () use ($start, $end, $periodKey) {
             $periods = [];
+            $allocations = DB::table('order_item_allocations')->select('order_item_id')
+                ->selectRaw('COUNT(*) AS lot_count, COUNT(unit_cost) AS priced_lots, SUM(quantity * unit_cost) AS lot_cost')
+                ->groupBy('order_item_id');
+            $itemCost = 'CASE WHEN allocation_costs.lot_count IS NULL THEN order_items.quantity * order_items.unit_cost'
+                .' WHEN allocation_costs.lot_count = allocation_costs.priced_lots THEN allocation_costs.lot_cost END';
+
             $completed = self::within(DB::table('orders'), 'orders.completed_at', $start, $end)
                 ->where('orders.status', 'completed')
                 ->leftJoin('order_items', 'order_items.order_id', '=', 'orders.id')
+                ->leftJoinSub($allocations, 'allocation_costs', 'allocation_costs.order_item_id', '=', 'order_items.id')
                 ->select('orders.id', 'orders.completed_at', 'orders.payment_method', 'orders.total_amount')
-                ->selectRaw('COUNT(order_items.id) AS item_count, COUNT(order_items.unit_cost) AS priced_items')
-                ->selectRaw('SUM(order_items.quantity * order_items.unit_cost) AS item_cost, MAX(order_items.is_demo_cost) AS demo_cost')
+                ->selectRaw("COUNT(order_items.id) AS item_count, COUNT($itemCost) AS priced_items")
+                ->selectRaw("SUM($itemCost) AS item_cost, MAX(order_items.is_demo_cost) AS demo_cost")
                 ->groupBy('orders.id', 'orders.completed_at', 'orders.payment_method', 'orders.total_amount');
 
             foreach ($completed->cursor() as $order) {

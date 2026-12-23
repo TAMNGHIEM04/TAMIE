@@ -19,7 +19,7 @@
         <dd class="col-sm-9 col-lg-10">{{ \Illuminate\Support\Carbon::parse($receipt->received_at)->setTimezone('Asia/Ho_Chi_Minh')->format('d/m/Y H:i') }}</dd>
     </dl>
 
-    @include('admin.stock-receipts.items')
+    @include('admin.stock-receipts.items', ['showLotBalance' => true])
 
     <p class="mb-1">Tổng số lượng <strong>{{ number_format($receipt->total_quantity, 0, ',', '.') }}</strong></p>
     <p>Tổng tiền <strong>{{ number_format($receipt->total_amount, 0, ',', '.') }} đ</strong></p>

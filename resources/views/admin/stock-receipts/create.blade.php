@@ -15,20 +15,20 @@
         </ul>
     @endif
 
-    @if ($product->purchase_price === null)
-        <p class="alert alert-warning">
-            Hãy <a href="{{ route('admin.products.edit', $product) }}">cập nhật giá nhập</a> trước khi lập phiếu.
-        </p>
-    @endif
-
     @if ($variants->isEmpty())
         <p class="alert alert-warning">
             Hãy <a href="{{ route('admin.products.variants.index', $product) }}">thêm biến thể</a> trước khi nhập hàng.
         </p>
-    @elseif ($product->purchase_price !== null)
-        <p>Giá nhập mỗi đơn vị <strong>{{ number_format($product->purchase_price, 0, ',', '.') }} đ</strong></p>
+    @else
         <form method="POST" action="{{ route('admin.products.stock-receipts.preview', $product) }}">
             @csrf
+            <div class="mb-3">
+                <label for="receipt-unit-price" class="form-label">Đơn giá nhập (đồng/chiếc)</label>
+                <input id="receipt-unit-price" name="unit_price" class="form-control w-auto" type="number"
+                       min="1" max="4294967295" step="1" required aria-describedby="receipt-unit-price-help"
+                       value="{{ old('unit_price', $unitPrice ?? $product->purchase_price) }}">
+                <div id="receipt-unit-price-help" class="form-text">Áp dụng cho các biến thể nhập trong phiếu này.</div>
+            </div>
             <div class="table-responsive">
                 <table class="table align-middle">
                     <thead class="table-light">
@@ -74,7 +74,7 @@
 
             <div class="d-flex flex-wrap justify-content-end gap-2">
                 <form method="dialog">
-                    <button type="submit" class="btn btn-outline-dark">Sửa số lượng</button>
+                    <button type="submit" class="btn btn-outline-dark">Sửa phiếu</button>
                 </form>
                 <form method="POST" action="{{ route('admin.products.stock-receipts.store', $product) }}">
                     @csrf

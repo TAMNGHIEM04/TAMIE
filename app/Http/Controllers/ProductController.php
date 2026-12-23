@@ -84,6 +84,7 @@ class ProductController extends Controller
         $reviews = Review::query()
             ->join('users', 'users.id', '=', 'reviews.user_id')
             ->where('reviews.product_id', $product->id)
+            ->whereNull('reviews.hidden_at')
             ->select('reviews.id', 'reviews.comment', 'users.name as customer_name')
             ->orderByDesc('reviews.id')
             ->get();

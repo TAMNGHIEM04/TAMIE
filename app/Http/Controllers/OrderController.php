@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Review;
 use App\Queries\OrderItems;
+use App\Support\InventoryLots;
 use App\Support\OrderTransfer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -97,8 +98,12 @@ class OrderController extends Controller
                 ->get();
 
             foreach ($items as $item) {
-                DB::table('product_variants')->where('id', $item->product_variant_id)
-                    ->increment('stock', $item->quantity, ['updated_at' => now()]);
+                $variant = DB::table('product_variants')->where('id', $item->product_variant_id);
+                $stock = $variant->lockForUpdate()->first();
+                $referenceCost = DB::table('products')->where('id', $stock->product_id)->value('purchase_price');
+                InventoryLots::accountForExistingStock($stock->id, $stock->stock, $referenceCost);
+                InventoryLots::restore($item);
+                $variant->increment('stock', $item->quantity, ['updated_at' => now()]);
             }
 
             DB::table('orders')

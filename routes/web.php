@@ -250,9 +250,9 @@ Route::prefix('admin')
         Route::get('/reviews', [AdminReviewController::class, 'index'])
             ->name('reviews.index');
 
-        Route::delete('/reviews/{review}', [AdminReviewController::class, 'destroy'])
+        Route::patch('/reviews/{review}/visibility', [AdminReviewController::class, 'updateVisibility'])
             ->whereNumber('review')
-            ->name('reviews.destroy');
+            ->name('reviews.visibility');
     });
 
 // Quản trị tin nhắn

@@ -60,7 +60,7 @@
                                 </div>
 
                                 <div class="col-12 col-lg-6">
-                                    <label for="product-purchase-price" class="form-label">Giá nhập</label>
+                                    <label for="product-purchase-price" class="form-label">Giá nhập tham chiếu</label>
                                     <div class="input-group">
                                         <input id="product-purchase-price" name="purchase_price" type="number"
                                                class="form-control" min="1" max="4294967295" step="1"
@@ -72,8 +72,8 @@
                                     </div>
                                     <div id="purchase-price-help" class="form-text">
                                         {{ $purchasePriceLocked
-                                            ? 'Giá nhập đã cố định vì sản phẩm đã có phiếu nhập hoặc đơn hàng.'
-                                            : 'Dùng chung cho mọi size và màu. Giá được cố định sau giao dịch đầu tiên.' }}
+                                            ? 'Giá tham chiếu đã được lưu. Nhập đơn giá thực tế trên từng phiếu nhập.'
+                                            : 'Dùng để gợi ý đơn giá trên phiếu nhập. Có thể nhập giá thực tế khác khi lập phiếu.' }}
                                     </div>
                                 </div>
 

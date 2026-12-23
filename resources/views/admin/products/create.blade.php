@@ -48,11 +48,11 @@
                 </div>
 
                 <div class="col-12 col-sm-6">
-                    <label for="purchase_price" class="form-label">Giá nhập (VND)</label>
+                    <label for="purchase_price" class="form-label">Giá nhập tham chiếu (VND)</label>
                     <input id="purchase_price" name="purchase_price" type="number"
                            min="1" max="4294967295" step="1" class="form-control"
                            value="{{ old('purchase_price') }}" aria-describedby="purchase-price-help" required>
-                    <div id="purchase-price-help" class="form-text">Dùng chung cho mọi size và màu. Giá được cố định sau giao dịch đầu tiên.</div>
+                    <div id="purchase-price-help" class="form-text">Dùng để gợi ý đơn giá khi lập phiếu nhập. Mỗi phiếu có thể ghi đơn giá thực tế khác.</div>
                 </div>
 
                 <div class="col-12 col-sm-6">

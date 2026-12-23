@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use App\Models\ProductVariant;
+use App\Support\InventoryLots;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -237,12 +238,12 @@ class CartController extends Controller
 
     private function saveOrder(array $shipping, array $items, string $paymentMethod): int
     {
-        $unitCosts = DB::table('product_variants')
-            ->join('products', 'products.id', '=', 'product_variants.product_id')
-            ->whereIn('product_variants.id', array_column($items, 'product_variant_id'))
-            ->orderBy('products.id')
-            ->sharedLock()
-            ->pluck('products.purchase_price', 'product_variants.id');
+        $variants = DB::table('product_variants')
+            ->whereIn('id', array_column($items, 'product_variant_id'))
+            ->orderBy('id')->lockForUpdate()->get(['id', 'stock', 'product_id'])
+            ->keyBy('id');
+        $referenceCosts = DB::table('products')->whereIn('id', $variants->pluck('product_id'))
+            ->pluck('purchase_price', 'id');
 
         $orderId = DB::table('orders')->insertGetId([
             ...$shipping,
@@ -255,11 +256,11 @@ class CartController extends Controller
 
         foreach ($items as $item) {
             unset($item['cart_item_id']);
-            DB::table('order_items')->insert([
-                'order_id' => $orderId,
-                ...$item,
-                'unit_cost' => $unitCosts->get($item['product_variant_id']),
-            ]);
+            $variant = $variants->get($item['product_variant_id']);
+            InventoryLots::accountForExistingStock($variant->id, $variant->stock, $referenceCosts->get($variant->product_id));
+            $orderItemId = DB::table('order_items')->insertGetId(['order_id' => $orderId, ...$item]);
+            $cost = InventoryLots::issue($variant->id, $orderItemId, $item['quantity']);
+            DB::table('order_items')->where('id', $orderItemId)->update($cost);
             DB::table('product_variants')->where('id', $item['product_variant_id'])
                 ->decrement('stock', $item['quantity'], ['updated_at' => now()]);
         }

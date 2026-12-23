@@ -47,7 +47,7 @@
                     <th scope="col" role="columnheader">Ảnh</th>
                     <th scope="col" role="columnheader">Tên sản phẩm</th>
                     <th scope="col" role="columnheader">Danh mục</th>
-                    <th scope="col" role="columnheader" class="text-end">Giá nhập</th>
+                    <th scope="col" role="columnheader" class="text-end">Giá nhập tham chiếu</th>
                     <th scope="col" role="columnheader" class="text-end">Giá bán</th>
                     <th scope="col" role="columnheader">Thao tác</th>
                 </tr>
@@ -74,7 +74,7 @@
                         <td role="cell" class="admin-products-category">{{ $product->category?->name ?? 'Chưa có danh mục' }}</td>
 
                         <td role="cell" class="admin-products-price text-md-end text-nowrap">
-                            <span class="admin-products-mobile-label" aria-hidden="true">Giá nhập</span>
+                            <span class="admin-products-mobile-label" aria-hidden="true">Giá nhập tham chiếu</span>
                             @if ($product->purchase_price === null)
                                 <span class="text-body-secondary">Chưa cập nhật</span>
                             @else

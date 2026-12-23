@@ -28,6 +28,9 @@
                     <strong>{{ number_format($item->unit_price * $item->quantity, 0, ',', '.') }} đ</strong>
                 </div>
             </div>
+            @if ($showCosts ?? false)
+                @include('admin.orders.lot-allocations', ['item' => $item])
+            @endif
         </li>
     @endforeach
 </ul>

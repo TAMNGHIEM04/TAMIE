@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Product;
+use App\Support\InventoryLots;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
@@ -39,8 +40,10 @@ class StockReceiptController extends Controller
         abort_if($receipt === null, 404);
 
         $items = DB::table('stock_receipt_items')
-            ->where('stock_receipt_id', $receipt->id)
-            ->orderBy('id')
+            ->leftJoin('inventory_lots', 'inventory_lots.stock_receipt_item_id', '=', 'stock_receipt_items.id')
+            ->where('stock_receipt_items.stock_receipt_id', $receipt->id)
+            ->orderBy('stock_receipt_items.id')
+            ->select('stock_receipt_items.*', 'inventory_lots.remaining_quantity')
             ->get()
             ->map(fn ($item) => (array) $item);
 
@@ -57,9 +60,14 @@ class StockReceiptController extends Controller
     public function preview(Request $request, Product $product)
     {
         $data = $request->validate([
+            'unit_price' => ['required', 'integer', 'min:1', 'max:'.self::MAX_STOCK],
             'quantities' => ['required', 'array'],
             'quantities.*' => ['nullable', 'integer', 'min:0', 'max:'.self::MAX_STOCK],
         ], [
+            'unit_price.required' => 'Hãy nhập đơn giá của lần nhập hàng này.',
+            'unit_price.integer' => 'Đơn giá nhập phải là số nguyên VND.',
+            'unit_price.min' => 'Đơn giá nhập phải lớn hơn 0.',
+            'unit_price.max' => 'Đơn giá nhập vượt giới hạn lưu trữ.',
             'quantities.required' => 'Hãy nhập số lượng cho ít nhất một biến thể.',
             'quantities.array' => 'Danh sách số lượng không hợp lệ.',
             'quantities.*.integer' => 'Số lượng nhập phải là số nguyên.',
@@ -73,18 +81,19 @@ class StockReceiptController extends Controller
         }
 
         $variants = $product->variants()->orderBy('size')->orderBy('color')->get();
-        $draft = $this->prepareReceipt($product, $variants->keyBy('id'), $quantities);
+        $unitPrice = (int) $data['unit_price'];
+        $draft = $this->prepareReceipt($variants->keyBy('id'), $quantities, $unitPrice);
         $confirmation = Crypt::encryptString(json_encode([
             'id' => (string) Str::uuid(),
             'user_id' => $request->user()->id,
             'product_id' => $product->id,
             'product_name' => $product->name,
             'quantities' => $quantities,
-            'unit_price' => (int) $product->purchase_price,
+            'unit_price' => $unitPrice,
             'variants' => $draft['variants'],
         ], JSON_THROW_ON_ERROR));
 
-        return view('admin.stock-receipts.create', compact('product', 'variants', 'quantities', 'draft', 'confirmation'));
+        return view('admin.stock-receipts.create', compact('product', 'variants', 'quantities', 'unitPrice', 'draft', 'confirmation'));
     }
 
     public function store(Request $request, Product $product)
@@ -113,15 +122,14 @@ class StockReceiptController extends Controller
                     return $saved;
                 }
 
-                if ($current->name !== $confirmation['product_name']
-                    || (int) $current->purchase_price !== $confirmation['unit_price']) {
-                    throw ValidationException::withMessages(['confirmation' => 'Thông tin sản phẩm hoặc giá nhập đã đổi. Hãy kiểm tra lại phiếu.']);
+                if ($current->name !== $confirmation['product_name']) {
+                    throw ValidationException::withMessages(['confirmation' => 'Thông tin sản phẩm đã đổi. Hãy kiểm tra lại phiếu.']);
                 }
 
                 $quantities = $confirmation['quantities'];
                 $variants = $current->variants()->whereKey(array_keys($quantities))
                     ->orderBy('id')->lockForUpdate()->get()->keyBy('id');
-                $draft = $this->prepareReceipt($current, $variants, $quantities);
+                $draft = $this->prepareReceipt($variants, $quantities, $confirmation['unit_price']);
 
                 if ($draft['variants'] !== $confirmation['variants']) {
                     throw ValidationException::withMessages(['confirmation' => 'Size hoặc màu đã đổi. Hãy kiểm tra lại phiếu.']);
@@ -139,7 +147,9 @@ class StockReceiptController extends Controller
                 ]);
 
                 foreach ($draft['items'] as $item) {
-                    DB::table('stock_receipt_items')->insert(['stock_receipt_id' => $receiptId, ...$item]);
+                    InventoryLots::accountForExistingStock($item['product_variant_id'], $item['stock_before'], $current->purchase_price);
+                    $receiptItemId = DB::table('stock_receipt_items')->insertGetId(['stock_receipt_id' => $receiptId, ...$item]);
+                    InventoryLots::receive($item['product_variant_id'], $receiptItemId, $item['quantity'], $item['unit_price']);
                     DB::table('product_variants')->where('id', $item['product_variant_id'])
                         ->increment('stock', $item['quantity'], ['updated_at' => $receivedAt]);
                 }
@@ -149,17 +159,16 @@ class StockReceiptController extends Controller
         } catch (ValidationException $exception) {
             return redirect()->route('admin.products.stock-receipts.create', $product)
                 ->withErrors($exception->errors())
-                ->withInput(['quantities' => $confirmation['quantities']]);
+                ->withInput(['quantities' => $confirmation['quantities'], 'unit_price' => $confirmation['unit_price']]);
         }
 
         return redirect()->route('admin.stock-receipts.show', $receiptId)->with('success', 'Đã lưu phiếu nhập.');
     }
 
-    private function prepareReceipt(Product $product, Collection $variants, array $quantities): array
+    private function prepareReceipt(Collection $variants, array $quantities, int $unitPrice): array
     {
-        $unitPrice = (int) $product->purchase_price;
         if ($unitPrice < 1) {
-            throw ValidationException::withMessages(['purchase_price' => 'Hãy cập nhật giá nhập của sản phẩm trước khi lập phiếu.']);
+            throw ValidationException::withMessages(['unit_price' => 'Đơn giá nhập phải lớn hơn 0.']);
         }
 
         $items = [];

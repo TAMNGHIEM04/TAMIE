@@ -17,6 +17,7 @@
                     <th scope="col">Sản phẩm</th>
                     <th scope="col">Khách hàng</th>
                     <th scope="col">Nhận xét</th>
+                    <th scope="col">Trạng thái</th>
                     <th scope="col">Thao tác</th>
                 </tr>
             </thead>
@@ -30,18 +31,21 @@
                         </td>
                         <td>{{ $review->customer_name }}</td>
                         <td>{{ $review->comment }}</td>
+                        <td>{{ $review->hidden_at === null ? 'Đang hiển thị' : 'Đã ẩn' }}</td>
                         <td>
                             <form method="POST"
-                                  action="{{ route('admin.reviews.destroy', ['review' => $review->id]) }}"
-                                  onsubmit="return confirm('Xóa đánh giá này cùng ảnh và video?');">
+                                  action="{{ route('admin.reviews.visibility', ['review' => $review->id]) }}">
                                 @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-outline-danger btn-sm">Xóa</button>
+                                @method('PATCH')
+                                <input type="hidden" name="visibility" value="{{ $review->hidden_at === null ? 'hidden' : 'visible' }}">
+                                <button type="submit" class="btn btn-outline-dark btn-sm">
+                                    {{ $review->hidden_at === null ? 'Ẩn đánh giá' : 'Hiện lại' }}
+                                </button>
                             </form>
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="4">Chưa có đánh giá.</td></tr>
+                    <tr><td colspan="5">Chưa có đánh giá.</td></tr>
                 @endforelse
             </tbody>
         </table>

@@ -4,8 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Review;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Http\Request;
 
 class ReviewController extends Controller
 {
@@ -18,6 +17,7 @@ class ReviewController extends Controller
                 'reviews.id',
                 'reviews.product_id',
                 'reviews.comment',
+                'reviews.hidden_at',
                 'products.name as product_name',
                 'users.name as customer_name'
             )
@@ -27,22 +27,19 @@ class ReviewController extends Controller
         return view('admin.reviews.index', ['reviews' => $reviews]);
     }
 
-    public function destroy(Review $review)
+    public function updateVisibility(Request $request, Review $review)
     {
-        $paths = DB::transaction(function () use ($review) {
-            $paths = DB::table('review_media')
-                ->where('review_id', $review->id)
-                ->pluck('path')
-                ->all();
+        $data = $request->validate(['visibility' => ['required', 'in:hidden,visible']]);
+        $hidden = $data['visibility'] === 'hidden';
+        $updates = Review::query()->whereKey($review->id);
 
-            $review->delete();
-
-            return $paths;
-        });
-
-        Storage::disk('public')->delete($paths);
+        if ($hidden) {
+            $updates->whereNull('hidden_at')->update(['hidden_at' => now()]);
+        } else {
+            $updates->whereNotNull('hidden_at')->update(['hidden_at' => null]);
+        }
 
         return redirect()->route('admin.reviews.index')
-            ->with('success', 'Đã xóa đánh giá.');
+            ->with('success', $hidden ? 'Đã ẩn đánh giá.' : 'Đã hiện lại đánh giá.');
     }
 }
