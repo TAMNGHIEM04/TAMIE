@@ -46,6 +46,9 @@
     @error('quantity')
         <p class="alert alert-warning" role="alert">{{ $message }}</p>
     @enderror
+    @error('variant_id')
+        <p class="alert alert-warning" role="alert">{{ $message }}</p>
+    @enderror
     @error('cart')
         @if (!$activeReservation)
             <p class="alert alert-warning" role="alert">
@@ -57,6 +60,10 @@
     <div class="commerce-layout">
         <div class="d-grid gap-3">
             @forelse ($items as $item)
+                @php
+                    $variants = $variantsByProduct->get($item->product_id, collect());
+                    $retrying = $activeReservation === null && old('editing_item') === (string) $item->id;
+                @endphp
                 <article class="card admin-order-card cart-product">
                     <div class="card-body">
                         <div class="d-flex align-items-center gap-3">
@@ -69,46 +76,77 @@
                         </div>
 
                         @if ($activeReservation === null && $item->quantity > $item->availableStock)
-                            <p class="alert alert-warning" role="alert">
+                            <p class="alert alert-warning mb-0" role="alert">
                                 Số lượng trong giỏ vượt tồn khả dụng. Hiện còn {{ $item->availableStock }} chiếc.
-                                Bạn có thể cập nhật số lượng hoặc xóa sản phẩm khỏi giỏ.
+                                Bạn có thể đổi size, màu, giảm số lượng hoặc xóa sản phẩm khỏi giỏ.
                             </p>
                         @endif
 
-                        <div class="cart-actions d-flex flex-wrap align-items-end gap-2">
-                            <form class="d-flex flex-wrap align-items-end gap-2 m-0"
+                        <div class="cart-actions d-grid gap-2">
+                            <form class="d-grid gap-2 m-0"
+                                  @if (!$activeReservation)
+                                      data-cart-variants="{{ $variants->values()->toJson(JSON_UNESCAPED_UNICODE) }}"
+                                      data-retry-variant="{{ $retrying && is_scalar(old('variant_id')) ? old('variant_id') : '' }}"
+                                  @endif
                                   action="{{ route('cart.update', ['item' => $item->id]) }}" method="POST">
                                 @csrf
                                 @method('PATCH')
+                                <input type="hidden" name="editing_item" value="{{ $item->id }}">
+                                <input type="hidden" name="variant_id" value="{{ $item->product_variant_id }}">
 
-                                <div class="cart-quantity">
-                                    <label class="form-label mb-1" for="quantity-{{ $item->id }}">Số lượng</label>
-                                    <input type="number"
-                                        id="quantity-{{ $item->id }}"
-                                        name="quantity"
-                                        class="form-control"
-                                        min="1"
-                                        value="{{ $item->quantity }}"
-                                        required
-                                        @disabled($activeReservation !== null)>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <div class="cart-variant-option">
+                                        <label class="form-label mb-1" for="size-{{ $item->id }}">Size</label>
+                                        <select class="form-select" id="size-{{ $item->id }}" data-cart-size disabled required>
+                                            @foreach ($variants->pluck('size')->unique() as $size)
+                                                <option value="{{ $size }}" @selected($size === $item->size)>{{ $size }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="cart-variant-option">
+                                        <label class="form-label mb-1" for="color-{{ $item->id }}">Màu sắc</label>
+                                        <select class="form-select" id="color-{{ $item->id }}" data-cart-color disabled required>
+                                            @foreach ($variants->whereStrict('size', $item->size) as $variant)
+                                                <option value="{{ $variant->color }}" @selected($variant->color === $item->color)>{{ $variant->color }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="cart-quantity">
+                                        <label class="form-label mb-1" for="quantity-{{ $item->id }}">Số lượng</label>
+                                        <input type="number"
+                                            id="quantity-{{ $item->id }}"
+                                            name="quantity"
+                                            class="form-control"
+                                            min="1"
+                                            value="{{ $retrying && is_scalar(old('quantity')) ? old('quantity') : $item->quantity }}"
+                                            required
+                                            @disabled($activeReservation !== null)>
+                                    </div>
                                 </div>
+                                @if (!$activeReservation)
+                                    <p class="small text-body-secondary mb-0" data-cart-hint aria-live="polite"></p>
+                                @endif
 
-                                <button class="btn btn-tamie"
-                                        type="submit"
-                                        @disabled($activeReservation !== null)>
-                                    Cập nhật
-                                </button>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <button class="btn btn-tamie"
+                                            type="submit"
+                                            data-cart-update
+                                            @disabled($activeReservation !== null)>
+                                        Cập nhật
+                                    </button>
+                                    <button class="btn btn-outline-dark"
+                                            type="submit"
+                                            form="remove-cart-{{ $item->id }}"
+                                            @disabled($activeReservation !== null)>
+                                        Xóa khỏi giỏ
+                                    </button>
+                                </div>
                             </form>
 
-                            <form class="m-0" action="{{ route('cart.destroy', ['item' => $item->id]) }}" method="POST">
+                            <form hidden id="remove-cart-{{ $item->id }}"
+                                  action="{{ route('cart.destroy', ['item' => $item->id]) }}" method="POST">
                                 @csrf
                                 @method('DELETE')
-
-                                <button class="btn btn-outline-dark"
-                                        type="submit"
-                                        @disabled($activeReservation !== null)>
-                                    Xóa khỏi giỏ
-                                </button>
                             </form>
                         </div>
                         <p class="mb-0">
@@ -133,4 +171,5 @@
             </aside>
         @endif
     </div>
+    <script src="{{ asset('js/cart-variants.js') }}" defer></script>
 @endsection

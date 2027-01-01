@@ -60,25 +60,28 @@
                       method="POST" class="product-purchase">
                     @csrf
 
+                    <input id="variant" name="variant_id" type="hidden" data-previous="{{ old('variant_id') }}">
+
                     <div class="mb-3">
-                        <label for="variant" class="form-label">Size và màu</label>
-                        <select id="variant" name="variant_id" class="form-select"
-                                aria-describedby="stock-message" required>
-                            <option value="">Chọn size và màu</option>
-
-                            @foreach ($product->variants as $variant)
-                                <option value="{{ $variant->id }}"
-                                        data-stock="{{ $variant->stock }}"
-                                        @selected((string) old('variant_id') === (string) $variant->id)
-                                        @disabled($variant->stock <= 0)>
-                                    Size {{ $variant->size }} – {{ $variant->color }}
-                                    {{ $variant->stock <= 0 ? ' (Hết hàng)' : '' }}
-                                </option>
-                            @endforeach
-                        </select>
-
+                        <div class="row g-2">
+                            <div class="col-12 col-sm-6">
+                                <label for="product-size" class="form-label">Chọn size</label>
+                                <select id="product-size" class="form-select" aria-describedby="stock-message" required>
+                                    <option value="">Chọn size</option>
+                                    @foreach ($product->variants->unique('size') as $variant)
+                                        <option value="{{ $variant->size }}">{{ $variant->size }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <label for="product-color" class="form-label">Chọn màu</label>
+                                <select id="product-color" class="form-select" aria-describedby="stock-message" required disabled>
+                                    <option value="">Chọn màu</option>
+                                </select>
+                            </div>
+                        </div>
                         <p id="stock-message" class="form-text mb-0" role="status">
-                            Hãy chọn size và màu trước.
+                            Hãy chọn size trước.
                         </p>
                     </div>
 
@@ -117,16 +120,33 @@
 
     @if ($hasStock)
         <script>
-            const variantSelect = document.getElementById('variant');
+            const variants = {{ Illuminate\Support\Js::from($product->variants->map->only(['id', 'size', 'color', 'stock'])->values()) }};
+            const variantInput = document.getElementById('variant');
+            const sizeSelect = document.getElementById('product-size');
+            const colorSelect = document.getElementById('product-color');
             const quantityInput = document.getElementById('quantity');
             const stockMessage = document.getElementById('stock-message');
             const addToCartButton = document.getElementById('add-to-cart');
 
+            function updateColors(previousColor) {
+                const matches = variants.filter(variant => variant.size === sizeSelect.value);
+                colorSelect.replaceChildren(new Option('Chọn màu', ''));
+                colorSelect.disabled = matches.length === 0;
+
+                for (const variant of matches) {
+                    const label = variant.stock > 0 ? variant.color : `${variant.color} (Hết hàng)`;
+                    colorSelect.add(new Option(label, variant.color));
+                }
+
+                colorSelect.value = matches.some(variant => variant.color === previousColor) ? previousColor : '';
+            }
+
             function updateStock(resetQuantity = false) {
-                const option = variantSelect.selectedOptions[0];
-                const stock = Number(option?.dataset.stock ?? 0);
+                const variant = variants.find(item => item.size === sizeSelect.value && item.color === colorSelect.value);
+                const stock = Number(variant?.stock ?? 0);
                 const inStock = stock > 0;
 
+                variantInput.value = inStock ? variant.id : '';
                 quantityInput.disabled = !inStock;
 
                 if (resetQuantity) {
@@ -138,7 +158,9 @@
                     stockMessage.textContent = `Còn ${stock} chiếc.`;
                 } else {
                     quantityInput.removeAttribute('max');
-                    stockMessage.textContent = 'Hãy chọn size và màu còn hàng.';
+                    stockMessage.textContent = variant
+                        ? 'Size và màu đã chọn đã hết hàng.'
+                        : (sizeSelect.value ? 'Hãy chọn màu.' : 'Hãy chọn size trước.');
                 }
 
                 if (addToCartButton) {
@@ -146,7 +168,17 @@
                 }
             }
 
-            variantSelect.addEventListener('change', () => updateStock(true));
+            sizeSelect.addEventListener('change', () => {
+                updateColors(colorSelect.value);
+                updateStock(true);
+            });
+            colorSelect.addEventListener('change', () => updateStock(true));
+
+            const previousVariant = variants.find(variant => String(variant.id) === variantInput.dataset.previous);
+            if (previousVariant) {
+                sizeSelect.value = previousVariant.size;
+            }
+            updateColors(previousVariant?.color);
             updateStock();
         </script>
     @endif

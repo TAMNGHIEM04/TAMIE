@@ -34,7 +34,7 @@
                 </div>
             </form>
         </div>
-        <div class="product-grid">
+        <div class="product-grid product-grid-catalog">
             @forelse ($products as $product)
                 @include('products.card', ['headingLevel' => 2])
             @empty

@@ -17,14 +17,23 @@ class CartController extends Controller
     {
         $summary = DB::transaction(function () use ($request) {
             $summary = $this->cartSummary($request);
+            $variants = DB::table('product_variants')
+                ->whereIn('product_id', $summary['items']->pluck('product_id')->unique())
+                ->orderBy('id')
+                ->get(['id', 'product_id', 'size', 'color', 'stock']);
+            $available = ProductVariant::availableStocks($variants);
 
             foreach ($summary['items'] as $item) {
-                $item->availableStock = ProductVariant::availableStock(
-                    $item->product_variant_id,
-                    $item->stock,
-                    lockReservations: false
-                );
+                $item->availableStock = $available->get($item->product_variant_id, 0);
             }
+
+            $cartQuantities = $summary['items']->pluck('quantity', 'product_variant_id');
+            foreach ($variants as $variant) {
+                $variant->available = $available->get($variant->id, 0);
+                $variant->inCart = (int) $cartQuantities->get($variant->id, 0);
+                unset($variant->stock);
+            }
+            $summary['variantsByProduct'] = $variants->groupBy('product_id');
 
             return $summary;
         });
@@ -316,6 +325,7 @@ class CartController extends Controller
             ->select(
                 'cart_items.id',
                 'cart_items.product_variant_id',
+                'product_variants.product_id',
                 'products.name',
                 'products.price',
                 'products.image',
@@ -392,43 +402,59 @@ class CartController extends Controller
     public function update(Request $request, int $item)
     {
         $data = $request->validate([
+            'variant_id' => ['sometimes', 'required', 'integer'],
             'quantity' => ['required', 'integer', 'min:1'],
-        ]);
+        ], ['variant_id.required' => 'Hãy chọn size và màu.', 'variant_id.integer' => 'Size và màu không hợp lệ.']);
 
         $userId = $request->user()->id;
 
-        DB::transaction(function () use ($userId, $item, $data) {
+        $merged = DB::transaction(function () use ($userId, $item, $data) {
             $this->lockEditableCart($userId);
             $cartItem = DB::table('cart_items')
-                ->where('id', $item)
-                ->where('user_id', $userId)
-                ->first();
+                ->join('product_variants', 'product_variants.id', '=', 'cart_items.product_variant_id')
+                ->where('cart_items.id', $item)
+                ->where('cart_items.user_id', $userId)
+                ->first(['cart_items.*', 'product_variants.product_id']);
 
             abort_if($cartItem === null, 404);
             $variant = DB::table('product_variants')
-                ->where('id', $cartItem->product_variant_id)
+                ->where('id', $data['variant_id'] ?? $cartItem->product_variant_id)
+                ->where('product_id', $cartItem->product_id)
                 ->lockForUpdate()
                 ->first();
 
-            abort_if($variant === null, 404);
-
-            if ($data['quantity'] > ProductVariant::availableStock($variant->id, $variant->stock)) {
-                throw ValidationException::withMessages([
-                    'quantity' => 'Số lượng vượt quá tồn kho hiện tại.',
-                ]);
+            if ($variant === null) {
+                throw ValidationException::withMessages(['variant_id' => 'Size và màu đã chọn không thuộc sản phẩm này.']);
             }
 
-            DB::table('cart_items')
-                ->where('id', $cartItem->id)
-                ->where('user_id', $cartItem->user_id)
-                ->update([
-                    'quantity' => $data['quantity'],
-                    'updated_at' => now(),
-                ]);
+            $cart = DB::table('cart_items')->where('user_id', $userId);
+            $existing = (clone $cart)->where('product_variant_id', $variant->id)->where('id', '!=', $item)
+                ->lockForUpdate()->first();
+            $available = ProductVariant::availableStock($variant->id, $variant->stock);
+            $quantity = $data['quantity'];
+
+            if ($quantity > $available - ($existing->quantity ?? 0)) {
+                $message = $existing === null
+                    ? "Số lượng vượt tồn khả dụng của size {$variant->size}, màu {$variant->color} ({$available} chiếc)."
+                    : "Tổng số lượng sau khi gộp vượt tồn khả dụng của size {$variant->size}, màu {$variant->color} ({$available} chiếc).";
+                throw ValidationException::withMessages(['quantity' => $message]);
+            }
+
+            (clone $cart)->where('id', $existing->id ?? $item)->update([
+                'product_variant_id' => $variant->id,
+                'quantity' => $quantity + ($existing->quantity ?? 0),
+                'updated_at' => now(),
+            ]);
+
+            if ($existing !== null) {
+                $cart->where('id', $item)->delete();
+            }
+
+            return $existing !== null;
         }, 5);
 
         return redirect()->route('cart.index')
-            ->with('success', 'Đã cập nhật số lượng.');
+            ->with('success', $merged ? 'Đã cập nhật và gộp vào dòng cùng size, màu.' : 'Đã cập nhật giỏ hàng.');
     }
 
     public function destroy(Request $request, int $item)
